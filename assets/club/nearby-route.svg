@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" fill="none">
+<defs>
+ <linearGradient id="paper" x2=".4" y2="1">
+  <stop stop-color="#fffdf4"/><stop offset="1" stop-color="#e4d6ff"/>
+ </linearGradient>
+ <linearGradient id="fold" x2=".2" y2="1">
+  <stop stop-color="#cdc5ff"/><stop offset="1" stop-color="#a898ef"/>
+ </linearGradient>
+ <linearGradient id="hot" x1="0" y1="0" x2=".25" y2="1">
+  <stop stop-color="#ff9c67"/><stop offset=".45" stop-color="#ff526b"/><stop offset="1" stop-color="#e02478"/>
+ </linearGradient>
+ <linearGradient id="gold" x2=".5" y2="1">
+  <stop stop-color="#fffabc"/><stop offset=".4" stop-color="#ffd43c"/><stop offset="1" stop-color="#ff9728"/>
+ </linearGradient>
+ <path id="map" d="M43 333 111 199 236 156 354 195 452 166 512 316 373 378 212 341 40 373Z"/>
+ <clipPath id="cut"><use href="#map"/></clipPath>
+ <path id="glint" d="M0-21Q3-3 18 0 3 3 0 21-3 3-18 0-3-3 0-21Z"/>
+ <g id="coin" stroke="#291454" stroke-width="4" stroke-linejoin="round">
+  <rect x="-29" y="-24" width="59" height="59" rx="29" fill="#dd6f20"/>
+  <circle r="29" fill="url(#gold)"/>
+  <circle r="20" fill="#ffb42b" stroke="#ed791c" stroke-width="3"/>
+  <path d="m0-16 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2Z" stroke="none" fill="#fff39c"/>
+  <path d="M-19-13Q-12-24 2-23" stroke="#fffbd8" stroke-width="5" stroke-linecap="round"/>
+ </g>
+</defs>
+<circle cx="280" cy="220" r="184" fill="#ab83ff" opacity=".08"/>
+<circle cx="280" cy="220" r="167" stroke="#bc9aff" stroke-opacity=".22" stroke-dasharray="5 8" stroke-width="2"/>
+<g stroke-linejoin="round" stroke-linecap="round" transform="rotate(-4 277 250)">
+ <use href="#map" transform="translate(0 13)" fill="#150c36" stroke="#150c36" stroke-width="17"/>
+ <use href="#map" transform="translate(0 7)" fill="#8363cc" stroke="#8363cc" stroke-width="11"/>
+ <use href="#map" fill="url(#paper)" stroke="#21134d" stroke-width="11"/>
+ <g clip-path="url(#cut)">
+  <path d="M236 156 354 195 373 378 212 341Z" fill="url(#fold)"/>
+  <path d="M85 243 217 189 203 252 49 305M257 293 345 316 348 364 246 337M384 207 446 185 458 227 397 251" fill="#84e8cf"/>
+  <path d="M119 358 149 283 198 268 188 348M273 183 264 228 340 250 336 197M408 297 426 348 496 316 481 261" fill="#ffc46b"/>
+  <path d="M24 287 222 222 362 263 497 209M32 334 213 294 368 334 538 265M158 167 97 386M446 393 380 166M302 158 285 382" stroke="#fff" stroke-opacity=".86" stroke-width="13"/>
+  <path d="M236 156 212 341M354 195 373 378" stroke="#7353d4" stroke-opacity=".28" stroke-width="4"/>
+ </g>
+ <path d="M134 292C155 246 235 269 268 248S203 211 255 202Q278 198 325 224" stroke="#5934c7" stroke-width="9" stroke-dasharray="10 16"/>
+ <ellipse cx="134" cy="292" rx="19" ry="14" fill="#754be9" stroke="#42208f" stroke-width="5"/>
+ <ellipse cx="134" cy="292" rx="8" ry="6" fill="white"/>
+</g>
+<ellipse cx="326" cy="235" rx="50" ry="16" fill="#5b2288" opacity=".25"/>
+<ellipse cx="326" cy="234" rx="29" ry="9" stroke="#9b3099" stroke-width="5"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+ <path d="M326 229C309 202 238 151 238 106a89 89 0 1 1 178 0c0 46-69 100-90 123Z" fill="#b61f6b" stroke="#1f103e" stroke-width="10"/>
+ <path d="M326 223C297 179 243 147 243 104a81 81 0 1 1 162 0c0 42-59 91-79 119Z" fill="url(#hot)"/>
+ <path d="M261 81Q275 42 315 36M336 36l5 1" stroke="#ffd8a4" stroke-width="8"/>
+ <circle cx="324" cy="105" r="58" fill="#371559" stroke="#ff9692" stroke-width="6"/>
+ <circle cx="324" cy="105" r="52" fill="#23124b"/>
+ <path d="M317 115 306 84" stroke="#ab8afe" stroke-width="12"/>
+ <path d="M316 109 307 83" stroke="#fff5dc" stroke-width="5"/>
+ <circle cx="304" cy="82" r="17" fill="url(#hot)" stroke="#170e38" stroke-width="4"/>
+ <path d="M296 80l4-5" stroke="#fff2cd" stroke-width="6"/>
+ <rect x="287" y="112" width="74" height="27" rx="9" fill="#dc6b1c" stroke="#160b34" stroke-width="5"/>
+ <rect x="288" y="112" width="72" height="18" rx="8" fill="url(#gold)"/>
+ <path d="M337 105h11" stroke="#60f7d8" stroke-width="9"/>
+</g>
+<use href="#coin" transform="translate(135 107) rotate(-26) scale(.97)"/>
+<use href="#coin" transform="translate(476 108) rotate(30) scale(.61)"/>
+<use href="#coin" transform="translate(402 355) rotate(16) scale(.83)"/>
+<use href="#glint" transform="translate(187 65) scale(.96)" fill="#73ffdf"/>
+<use href="#glint" transform="translate(83 150) scale(.64)" fill="#fff8c6"/>
+<use href="#glint" transform="translate(450 49) scale(.69)" fill="#fff0a4"/>
+<use href="#glint" transform="translate(483 368) scale(.86)" fill="#77f6dc"/>
+<use href="#glint" transform="translate(208 387) scale(.65)" fill="#fff7af"/>
+</svg>

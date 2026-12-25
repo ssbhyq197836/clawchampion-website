@@ -1,0 +1,100 @@
+/* Club panel. The host alone toggles [hidden]. */
+#club-nearby .nb-card {
+  isolation:isolate; display:grid; grid-template-columns:minmax(0,43fr) minmax(0,57fr);
+  border-radius:clamp(20px,2.3vw,36px); overflow:hidden;
+  background:linear-gradient(125deg,#2a1a52,#19112f 70%);
+  border:1px solid #c99dff38; color:#fff; text-align:start;
+}
+#club-nearby .nb-art {
+  position:relative; overflow:hidden; min-width:0;
+  background:radial-gradient(ellipse at 53% 53%,#54378b 0%,#392165 50%,#201441 100%);
+}
+#club-nearby .nb-art::before {
+  content:""; position:absolute; inset:-6%; transform:rotate(-12deg);
+  background:linear-gradient(to right,#c2a1ff15 1px,transparent 1px),
+    linear-gradient(to bottom,#c2a1ff15 1px,transparent 1px);
+  background-size:40px 40px;
+}
+#club-nearby .nb-art::after {
+  content:""; position:absolute; inset:0;
+  background:url(assets/club/nearby-route.svg) center/contain no-repeat;
+}
+#club-nearby .nb-body {min-width:0; padding:clamp(28px,3.2vw,54px) clamp(24px,4.3vw,78px)}
+#club-nearby .nb-title {
+  font:900 clamp(28px,2.5vw,46px)/1.14 Jakarta,system-ui,sans-serif;
+  letter-spacing:-.035em; color:white; margin:0 0 24px; text-wrap:balance; overflow-wrap:anywhere;
+}
+#club-nearby .nb-modes {display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:21px}
+#club-nearby .nb-mode,#club-nearby .nb-go {
+  cursor:pointer; padding:12px 14px; min-height:50px; border-radius:15px;
+  font:750 clamp(14px,1.02vw,17px)/1.4 Jakarta,system-ui,sans-serif;
+  text-align:center; overflow-wrap:anywhere; border:1px solid transparent;
+}
+#club-nearby .nb-mode {
+  position:relative; text-align:start; padding-inline-start:39px; color:#e5ddf8;
+  background:#ffffff08; border-color:#c6b2ec4d;
+}
+#club-nearby .nb-mode::before {
+  content:""; position:absolute; top:50%; inset-inline-start:15px; transform:translateY(-50%);
+  width:12px; height:12px; border-radius:50%; border:2px solid #b7a7d1;
+}
+#club-nearby .nb-mode[aria-pressed="true"] {color:#ffe38a; border-color:#ffce51; background:#ffca3712}
+#club-nearby .nb-mode[aria-pressed="true"]::before {
+  border-color:#ffd36a; background:#ffd36a; box-shadow:inset 0 0 0 3px #34233a;
+}
+#club-nearby .nb-label {display:block; margin:0 0 7px; font-size:15px; font-weight:750; line-height:1.45}
+#club-nearby .nb-field {position:relative; width:100%}
+#club-nearby .nb-field::before,#club-nearby .nb-field::after {
+  content:""; position:absolute; top:50%; pointer-events:none;
+}
+#club-nearby .nb-field::before {
+  inset-inline-start:17px; transform:translateY(-58%) rotate(-45deg); border:2px solid #c8baf3;
+  width:13px; height:13px; border-radius:50% 50% 50% 0;
+}
+#club-nearby .nb-field::after {
+  inset-inline-start:23px; transform:translateY(-79%); width:5px; height:5px; background:#c8baf3; border-radius:50%;
+}
+#club-nearby .nb-input {
+  display:block; cursor:text; width:100%; min-width:0; padding:13px 46px;
+  font-size:17px; line-height:1.4; border-radius:14px; color:white;
+  background:#100b23; border:1px solid #c6b2ec69; caret-color:#ffca37;
+}
+#club-nearby .nb-input[aria-invalid="true"] {border-color:#ffa3bd}
+#club-nearby .nb-hint,#club-nearby .nb-error,#club-nearby .nb-help {
+  font-size:14px; line-height:1.5; color:#d0c8e9; margin:7px 0 0; overflow-wrap:anywhere;
+}
+#club-nearby .nb-error:empty {display:none}
+#club-nearby .nb-error {color:#ffb4c7}
+#club-nearby .nb-go {
+  display:flex; align-items:center; justify-content:center; gap:12px; margin-top:22px; width:100%;
+  font-size:16px; font-weight:900; border-radius:100px; background:var(--gold,#ffca37);
+  color:#1c112c; min-height:54px; padding:12px 20px; box-shadow:0 3px 0 #b85319;
+}
+#club-nearby .nb-go::after {content:"↗"; flex:none; font:700 22px/1 system-ui,sans-serif}
+#club-nearby .nb-help {margin-top:18px}
+#club-nearby :is(.nb-go,.nb-mode,.nb-input):focus-visible {outline:3px solid #71edff; outline-offset:3px}
+#club-nearby :is(.nb-mode,.nb-go):active {transform:translateY(1px)}
+#club-nearby :is(.nb-title,.nb-mode,.nb-go):lang(ar) {letter-spacing:normal; line-height:1.5}
+@media(hover:hover){
+  #club-nearby .nb-go:hover {background:#ffdb6a}
+  #club-nearby .nb-mode:hover {border-color:#ffdf84}
+}
+@media(max-width:1020px){
+  #club-nearby .nb-card {grid-template-columns:minmax(0,38fr) minmax(0,62fr)}
+  #club-nearby .nb-body {padding:28px 24px}
+}
+@media(max-width:820px){
+  #club-nearby .nb-card {grid-template-columns:minmax(0,1fr)}
+  #club-nearby .nb-art {height:clamp(139px,36vw,200px)}
+  #club-nearby .nb-art::after {inset:-5% 0}
+  #club-nearby .nb-title {margin-bottom:17px; font-size:26px}
+  #club-nearby .nb-body {padding:22px clamp(15px,4vw,28px) 24px}
+  #club-nearby .nb-modes {gap:8px; margin-bottom:16px}
+  #club-nearby .nb-mode {padding:10px; padding-inline-start:31px; font-size:14px}
+  #club-nearby .nb-mode::before {inset-inline-start:9px}
+  #club-nearby .nb-go {margin-top:16px; padding:12px; font-size:15px}
+}
+@media(max-width:385px) {
+  #club-nearby .nb-modes {grid-template-columns:minmax(0,1fr)}
+  #club-nearby .nb-mode {min-height:44px}
+}

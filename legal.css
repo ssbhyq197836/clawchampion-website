@@ -73,3 +73,11 @@ li { padding-left: 4px; margin: 0 0 12px; }
   h2 { font-size: 20px; }
   .site-footer span { width: 100%; margin-left: 0; }
 }
+
+/* Match the arcade header, preserving the readable policy text and navigation. */
+:root {--ink:#201635;--accent:#552a89}
+.site-header{background:#100b20}
+.site-header a,.site-header nav a{color:white}
+.site-header a:hover{color:#ffca37}
+.brand img{border-radius:9px}
+@media(max-width:415px){.header-inner{gap:8px;width:94%}.header-inner .brand{font-size:14px;gap:6px}.site-header nav{font-size:13px;gap:10px}.header-inner img{width:28px;height:28px}}

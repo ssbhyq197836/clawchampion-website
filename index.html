@@ -1,1034 +1,158 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <!-- Google Tag Manager -->
+<html lang="en" dir="ltr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="author" content="Hong Kong Catcher Technology Co., Limited" />
+<meta name="copyright" content="Hong Kong Catcher Technology Co., Limited" />
+  <meta name="msvalidate.01" content="68B1DAC93956A9411A13912604DF675C" />
+  <meta name="facebook-domain-verification" content="n7mb60nbzqozutb3v7ijfueud8a4fr" />
+<!-- Google Tag Manager -->
   <script>
-  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  (function(w,d,s,l,i){if (!['clawchampion.com','www.clawchampion.com'].includes(location.hostname)) return;w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
   })(window,document,'script','dataLayer','GTM-NJ35GM2Z');
   </script>
   <!-- End Google Tag Manager -->
-
-  <meta charset="UTF-8" />
-  <meta name="msvalidate.01" content="68B1DAC93956A9411A13912604DF675C" />
-  <meta name="facebook-domain-verification" content="n7mb60nbzqozutb3v7ijfueud8a4fr" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ClawChampion | Real Remote Coin Pushers and Claw Machines</title>
-  <meta name="description" content="ClawChampion is a live remote arcade app. Control real coin pushers and claw machines from your phone while watching the physical machines on live video." />
-  <link rel="canonical" href="https://www.clawchampion.com/" />
-  <meta name="author" content="Hong Kong Catcher Technology Co., Limited" />
-  <meta name="copyright" content="Hong Kong Catcher Technology Co., Limited" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="ClawChampion | Real Remote Arcade" />
-  <meta property="og:description" content="Control real coin pushers and claw machines remotely through live video." />
-  <meta property="og:url" content="https://www.clawchampion.com/" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "ClawChampion",
-    "legalName": "Hong Kong Catcher Technology Co., Limited",
-    "url": "https://www.clawchampion.com/",
-    "logo": "https://www.clawchampion.com/logo.jpg",
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "contactType": "customer support",
-      "email": "customerservice@clawchampion.com"
-    },
-    "sameAs": [
-      "https://apps.apple.com/us/app/clawchampion-coin-pusher/id6463124814",
-      "https://play.google.com/store/apps/details?id=com.clawchampion.cc",
-      "https://discord.gg/TbnewwnT8A",
-      "https://www.youtube.com/@ClawChampionOfficial",
-      "https://www.instagram.com/clawchampionapp/"
-    ]
-  }
-  </script>
-
-  <style>
-    :root{
-      --bg:#060713;
-      --card: rgba(255,255,255,.06);
-      --text:#EAF0FF;
-      --muted: rgba(234,240,255,.72);
-      --n1:#6D5BFF;
-      --n2:#00E5FF;
-      --n3:#FF3DB8;
-      --n4:#FFD84D;
-      --shadow: 0 18px 70px rgba(0,0,0,.55);
-      --radius2: 24px;
-      --max: 1120px;
-    }
-
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
-      color:var(--text);
-      background:
-        radial-gradient(1200px 600px at 15% 10%, rgba(109,91,255,.35), transparent 60%),
-        radial-gradient(900px 500px at 85% 20%, rgba(0,229,255,.25), transparent 60%),
-        radial-gradient(900px 500px at 55% 85%, rgba(255,61,184,.18), transparent 60%),
-        radial-gradient(800px 480px at 90% 90%, rgba(255,216,77,.14), transparent 60%),
-        linear-gradient(180deg, #050610, #040514 55%, #030313);
-      overflow-x:hidden;
-    }
-
-    a{color:inherit}
-    .wrap{max-width:var(--max); margin:0 auto; padding:0 18px;}
-
-    /* Top nav */
-    .nav{
-      position:sticky; top:0; z-index:50;
-      backdrop-filter: blur(14px);
-      background: linear-gradient(180deg, rgba(6,7,19,.82), rgba(6,7,19,.55));
-      border-bottom:1px solid rgba(255,255,255,.08);
-    }
-    .nav-inner{
-      height:74px;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:14px;
-    }
-    .brand{
-      display:flex; align-items:center; gap:10px;
-      text-decoration:none;
-    }
-    /* Use real image logo */
-    .logo-img{
-      width:42px; height:42px;
-      border-radius:12px;
-      display:block;
-      object-fit:cover;
-      border:1px solid rgba(255,255,255,.18);
-      background: rgba(255,255,255,.06);
-      filter:none !important;
-      -webkit-filter:none !important;
-      mix-blend-mode:normal !important;
-      opacity:1 !important;
-    }
-    .brand-text{display:flex; flex-direction:column; line-height:1.1}
-    .brand-text strong{font-size:14px; letter-spacing:.3px}
-    .brand-text span{font-size:12px; color:var(--muted)}
-    .menu{
-      display:flex; align-items:center; gap:14px;
-    }
-    .menu a{
-      text-decoration:none;
-      font-size:13px;
-      color:rgba(234,240,255,.86);
-      padding:10px 10px;
-      border-radius:12px;
-      transition:.18s ease;
-    }
-    .menu a:hover{background:rgba(255,255,255,.06)}
-    .nav-cta{display:flex; align-items:center; gap:10px}
-    .pill{
-      display:inline-flex; align-items:center; gap:10px;
-      padding:10px 12px;
-      border-radius:999px;
-      border:1px solid rgba(255,255,255,.14);
-      background:rgba(255,255,255,.06);
-      text-decoration:none;
-      font-weight:700;
-      font-size:13px;
-      transition:.18s ease;
-      box-shadow: 0 10px 35px rgba(0,0,0,.20);
-      white-space:nowrap;
-    }
-    .pill:hover{transform: translateY(-1px); background:rgba(255,255,255,.08)}
-    .pill.primary{
-      border:1px solid rgba(0,229,255,.35);
-      background: linear-gradient(135deg, rgba(0,229,255,.18), rgba(109,91,255,.16));
-    }
-
-    /* Mobile menu */
-    .burger{
-      display:none;
-      width:42px; height:42px;
-      border-radius:14px;
-      border:1px solid rgba(255,255,255,.14);
-      background:rgba(255,255,255,.06);
-      color:var(--text);
-      cursor:pointer;
-    }
-    .burger:active{transform:scale(.98)}
-    .mobile{
-      display:none;
-      padding:0 18px 14px;
-    }
-    .mobile a{
-      display:block;
-      text-decoration:none;
-      padding:12px 12px;
-      border-radius:14px;
-      background:rgba(255,255,255,.05);
-      border:1px solid rgba(255,255,255,.10);
-      margin-top:10px;
-      font-size:14px;
-    }
-
-    /* Hero */
-    .hero{padding:34px 0 22px}
-    .hero-grid{
-      display:grid;
-      grid-template-columns: 1.15fr .85fr;
-      gap:18px;
-      align-items:stretch;
-    }
-    .card{
-      border:1px solid rgba(255,255,255,.12);
-      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.04));
-      border-radius:var(--radius2);
-      box-shadow: var(--shadow);
-    }
-    .hero-left{padding:26px 22px}
-    .tag{
-      display:inline-flex;
-      gap:8px;
-      align-items:center;
-      font-size:12px;
-      color:rgba(234,240,255,.88);
-      padding:8px 12px;
-      border-radius:999px;
-      border:1px solid rgba(255,255,255,.14);
-      background: rgba(255,255,255,.06);
-    }
-    .tag i{
-      width:10px;height:10px;border-radius:999px;
-      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.8), rgba(0,229,255,.75));
-      box-shadow: 0 0 18px rgba(0,229,255,.35);
-    }
-    h1{
-      margin:14px 0 10px;
-      font-size:44px;
-      line-height:1.05;
-      letter-spacing:0;
-    }
-    .hero-kicker{font-size:20px; font-weight:700; margin:0 0 14px; color:var(--n2)}
-    .grad{
-      background: linear-gradient(90deg, var(--n2), var(--n1) 45%, var(--n3));
-      -webkit-background-clip:text;
-      background-clip:text;
-      color:transparent;
-      text-shadow: 0 0 28px rgba(0,229,255,.10);
-    }
-    .sub{
-      color:var(--muted);
-      font-size:15px;
-      line-height:1.6;
-      margin:0 0 18px;
-      max-width:56ch;
-    }
-    .cta-row{
-      display:flex;
-      flex-wrap:wrap;
-      gap:10px;
-      align-items:center;
-      margin-top:10px;
-    }
-    .btn{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      gap:10px;
-      padding:12px 14px;
-      border-radius:16px;
-      border:1px solid rgba(255,255,255,.14);
-      background: rgba(255,255,255,.06);
-      text-decoration:none;
-      font-weight:800;
-      font-size:14px;
-      transition:.18s ease;
-      min-width:170px;
-    }
-    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.09)}
-    .btn.primary{
-      border:1px solid rgba(255,61,184,.30);
-      background: linear-gradient(135deg, rgba(255,61,184,.18), rgba(0,229,255,.14));
-      box-shadow: 0 20px 60px rgba(255,61,184,.12);
-    }
-    .btn small{font-weight:700; opacity:.86}
-    .support-note{
-      margin-top:12px;
-      padding:12px 14px;
-      border-radius:16px;
-      border:1px solid rgba(255,255,255,.12);
-      background: rgba(0,0,0,.22);
-      color:rgba(234,240,255,.88);
-      font-size:13px;
-      line-height:1.5;
-    }
-    .support-note a{color:#EAF0FF; font-weight:800; text-decoration:none; border-bottom:1px dashed rgba(255,255,255,.35)}
-    .support-note a:hover{border-bottom-color:rgba(255,255,255,.7)}
-    .mini{
-      display:flex; gap:10px; flex-wrap:wrap;
-      margin-top:14px;
-      color:rgba(234,240,255,.78);
-      font-size:12px;
-    }
-    .mini span{
-      padding:8px 10px;
-      border-radius:999px;
-      border:1px solid rgba(255,255,255,.12);
-      background: rgba(255,255,255,.05);
-    }
-
-    .hero-right{
-      padding:14px;
-      display:flex;
-      flex-direction:column;
-      gap:12px;
-    }
-    .video-shell{
-      position:relative;
-      border-radius: 20px;
-      overflow:hidden;
-      border:1px solid rgba(255,255,255,.12);
-      background: rgba(0,0,0,.35);
-      box-shadow: 0 20px 70px rgba(0,0,0,.55);
-      aspect-ratio: 16/10;
-    }
-    .video-shell video{
-      width:100%;
-      height:100%;
-      object-fit:cover;
-      display:block;
-      filter:saturate(1.15) contrast(1.08);
-    }
-    .video-badge{
-      position:absolute;
-      left:12px; top:12px;
-      display:inline-flex; gap:8px; align-items:center;
-      padding:8px 10px;
-      border-radius:999px;
-      border:1px solid rgba(255,255,255,.16);
-      background: rgba(0,0,0,.38);
-      font-size:12px;
-      color:rgba(234,240,255,.92);
-      backdrop-filter: blur(10px);
-    }
-    .video-badge b{
-      background: linear-gradient(90deg, var(--n4), var(--n3));
-      -webkit-background-clip:text;
-      background-clip:text;
-      color:transparent;
-    }
-    .side-cards{
-      display:grid;
-      grid-template-columns: 1fr 1fr;
-      gap:12px;
-    }
-    .mini-card{
-      padding:14px 14px;
-      border-radius:18px;
-      border:1px solid rgba(255,255,255,.12);
-      background: rgba(255,255,255,.05);
-    }
-    .mini-card strong{display:block; font-size:13px; margin-bottom:6px}
-    .mini-card p{margin:0; font-size:12px; color:var(--muted); line-height:1.45}
-
-    /* Sections */
-    section{padding:22px 0}
-    .section-title{
-      display:flex;
-      align-items:flex-end;
-      justify-content:space-between;
-      gap:12px;
-      margin-bottom:12px;
-    }
-    .section-title h2{
-      margin:0;
-      font-size:22px;
-      letter-spacing:-.3px;
-    }
-    .section-title p{
-      margin:0;
-      color:var(--muted);
-      font-size:13px;
-    }
-
-    .grid3{
-      display:grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap:12px;
-    }
-    .feature{
-      padding:16px;
-      border-radius:20px;
-      border:1px solid rgba(255,255,255,.12);
-      background: rgba(255,255,255,.05);
-      min-height:132px;
-    }
-    .feature .icon{
-      width:40px;height:40px;border-radius:14px;
-      display:flex;align-items:center;justify-content:center;
-      border:1px solid rgba(255,255,255,.14);
-      background: linear-gradient(135deg, rgba(0,229,255,.14), rgba(255,61,184,.10));
-      box-shadow: 0 16px 40px rgba(0,229,255,.10);
-      margin-bottom:10px;
-      font-size:18px;
-    }
-    .feature strong{display:block; font-size:14px; margin-bottom:6px}
-    .feature p{margin:0; color:var(--muted); font-size:13px; line-height:1.55}
-
-    /* FAQ */
-    .faq{
-      overflow:hidden;
-      border-radius:var(--radius2);
-      border:1px solid rgba(255,255,255,.12);
-      background: rgba(255,255,255,.05);
-    }
-    details{
-      border-top:1px solid rgba(255,255,255,.10);
-      padding:14px 16px;
-    }
-    details:first-child{border-top:none}
-    summary{
-      cursor:pointer;
-      list-style:none;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:10px;
-      font-weight:800;
-      font-size:14px;
-    }
-    summary::-webkit-details-marker{display:none}
-    .ans{
-      margin-top:10px;
-      color:var(--muted);
-      font-size:13px;
-      line-height:1.6;
-    }
-    .chev{
-      width:26px;height:26px;border-radius:10px;
-      border:1px solid rgba(255,255,255,.12);
-      background: rgba(0,0,0,.18);
-      display:flex;align-items:center;justify-content:center;
-      flex:0 0 auto;
-      transition:.18s ease;
-    }
-    details[open] .chev{transform: rotate(180deg)}
-
-    /* Footer */
-    footer{padding:26px 0 34px; color:rgba(234,240,255,.75)}
-    .foot{
-      display:grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap:14px;
-      border-top:1px solid rgba(255,255,255,.10);
-      padding-top:16px;
-    }
-    .foot a{color:rgba(234,240,255,.86); text-decoration:none}
-    .foot a:hover{text-decoration:underline}
-    .small{font-size:12px; color:rgba(234,240,255,.64); line-height:1.55}
-
-    /* Responsive */
-    @media (max-width: 980px){
-      h1{font-size:40px}
-      .grid3{grid-template-columns:1fr; }
-      .hero-grid{grid-template-columns:1fr}
-      .side-cards{grid-template-columns:1fr 1fr}
-    }
-    @media (max-width: 720px){
-      .menu{display:none}
-      .nav-cta{display:none}
-      .burger{display:inline-flex; align-items:center; justify-content:center}
-      .mobile{display:block}
-      .side-cards{grid-template-columns:1fr}
-      .foot{grid-template-columns:1fr}
-      footer{padding-bottom:118px}
-      .support-hub{top:auto;bottom:16px;transform:none}
-      .support-hub__hint{display:none}
-      h1{font-size:34px}
-      .btn{min-width: 160px; width:100%}
-      .cta-row{gap:10px}
-    }
-
-    /* ===== Support Hub (Floating) ===== */
-    .support-hub{
-      position: fixed;
-      right: 18px;
-      left: auto;
-      top: 50%;
-      bottom: auto;
-      transform: translateY(-50%);
-      z-index: 99999;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 10px;
-    }
-    .support-hub__panel{
-      width: min(92vw, 340px);
-      border-radius: 18px;
-      border: 1px solid rgba(255,255,255,.16);
-      background: rgba(0,0,0,.55);
-      backdrop-filter: blur(14px);
-      box-shadow: 0 24px 80px rgba(0,0,0,.60);
-      overflow: hidden;
-      display: none;
-    }
-    .support-hub__panel.open{display:block;}
-    .support-hub__header{
-      padding: 12px 14px;
-      display:flex;
-      justify-content: space-between;
-      align-items:center;
-      border-bottom: 1px solid rgba(255,255,255,.10);
-    }
-    .support-hub__header strong{font-size:13px; letter-spacing:.2px;}
-    .support-hub__close{
-      width: 34px; height: 34px;
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,.14);
-      background: rgba(255,255,255,.06);
-      color: #fff;
-      cursor:pointer;
-    }
-    .support-hub__body{padding: 12px 12px 14px;}
-    .support-hub__btn{
-      width:100%;
-      display:flex;
-      align-items:center;
-      gap:10px;
-      padding: 12px 12px;
-      border-radius: 16px;
-      border: 1px solid rgba(255,255,255,.14);
-      background: rgba(255,255,255,.06);
-      color:#fff;
-      text-decoration:none;
-      font-weight: 800;
-      margin-top: 10px;
-      transition: .18s ease;
-    }
-    .support-hub__btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.10)}
-    .support-hub__btn small{display:block; font-weight:700; opacity:.78}
-    .support-hub__dot{
-      width: 12px; height: 12px; border-radius:999px;
-      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.85), rgba(0,229,255,.85));
-      box-shadow: 0 0 18px rgba(0,229,255,.35);
-      flex: 0 0 auto;
-    }
-    .support-hub__dot.wa{
-      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.85), rgba(0,255,163,.85));
-      box-shadow: 0 0 18px rgba(0,255,163,.35);
-    }
-    .support-hub__fab{
-      display:inline-flex;
-      align-items:center;
-      gap:10px;
-      padding: 16px 20px;
-      border-radius: 999px;
-      border: 1px solid rgba(0,229,255,.35);
-      background: linear-gradient(135deg, rgba(0,229,255,.20), rgba(109,91,255,.18), rgba(255,61,184,.14));
-      box-shadow: 0 22px 70px rgba(0,0,0,.55);
-      color:#fff;
-      cursor:pointer;
-      font-weight: 900;
-      font-size: 15px;
-      transition: .18s ease;
-      user-select:none;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .support-hub__fab:hover{transform: translateY(-1px);}
-    .support-hub__hint{
-      font-size: 12px;
-      color: rgba(234,240,255,.76);
-      background: rgba(0,0,0,.40);
-      border: 1px solid rgba(255,255,255,.10);
-      padding: 8px 10px;
-      border-radius: 14px;
-      backdrop-filter: blur(10px);
-      max-width: 220px;
-      text-align:right;
-    }
-    @media (max-width:720px){
-      .support-hub{top:auto; bottom:18px; transform:none;}
-      .support-hub__hint{display:none;}
-    }
-
-    /* ===== Hide ONLY the Chatbase launcher bubble (keep widget clickable) ===== */
-#chatbase-bubble,
-#chatbase-bubble-button,
-.chatbase-bubble,
-.chatbase-launcher,
-.chatbase-tooltip{
-  opacity: 0 !important;
-  pointer-events: none !important;
-  transform: scale(.92) !important;
-}
-
-/* Keep the actual chat window / iframe interactive */
-iframe[src*="chatbase.co"],
-#chatbase-widget,
-.chatbase-widget{
-  opacity: 1 !important;
-  pointer-events: auto !important;
-}
-    /* ===== Hide Chatbase welcome toast/banner only ===== */
-.chatbase-toast,
-#chatbase-message,
-#chatbase-tooltip,
-div[role="dialog"][aria-live],
-div[aria-live="polite"],
-div[aria-live="assertive"]{
-  display: none !important;
-}
-    /* Anchor offset for sticky nav */
-#download{
-  scroll-margin-top: 96px;
-}
-    /* ===== Download CTA glow (breathing) ===== */
-@keyframes dlGlow {
-  0%   { box-shadow: 0 0 0 rgba(0,0,0,0); transform: translateY(0); }
-  55%  { box-shadow: 0 0 26px rgba(0,229,255,.22), 0 0 46px rgba(255,61,184,.14); transform: translateY(-1px); }
-  100% { box-shadow: 0 0 0 rgba(0,0,0,0); transform: translateY(0); }
-}
-.btn.dl{
-  animation: dlGlow 1.9s ease-in-out infinite;
-  will-change: box-shadow, transform;
-}
-
-/* Make primary (Google) slightly stronger */
-.btn.primary.dl{
-  animation-duration: 1.6s;
-}
-
-/* Respect users who prefer reduced motion */
-@media (prefers-reduced-motion: reduce){
-  .btn.dl{ animation: none !important; }
-}
-  </style>
-</head>
-
-<body>
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NJ35GM2Z"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
-
-  <!-- NAV -->
-  <div class="nav">
-    <div class="wrap">
-      <div class="nav-inner">
-        <a class="brand" href="#top">
-          <!-- IMPORTANT: put your real logo file at /logo.jpg (same folder as index.html).
-               If your file name/path is different, change src accordingly. -->
-          <img class="logo-img" src="logo.jpg" alt="ClawChampion" />
-          <div class="brand-text">
-            <strong>ClawChampion</strong>
-            <span>Real arcade. Real competition.</span>
-          </div>
-        </a>
-
-        <nav class="menu" aria-label="Primary">
-          <a href="#features">Features</a>
-          <a href="/how-it-works">Real machines</a>
-          <a href="/real-vs-virtual">Real vs virtual</a>
-          <a href="#faq">FAQ</a>
-          <a href="#support">Support</a>
-        </nav>
-
-        <div class="nav-cta">
-          <a class="pill" href="https://discord.gg/TbnewwnT8A" target="_blank" rel="noopener">Discord</a>
-          <a class="pill primary" href="#download">Download</a>
-        </div>
-
-        <button class="burger" id="burger" aria-label="Open menu">☰</button>
-      </div>
-
-      <div class="mobile" id="mobileMenu" style="display:none;">
-        <a href="#features">Features</a>
-        <a href="/how-it-works">Real machines</a>
-        <a href="/real-vs-virtual">Real vs virtual</a>
-        <a href="#faq">FAQ</a>
-        <a href="#support">Support</a>
-        <a href="https://discord.gg/TbnewwnT8A" target="_blank" rel="noopener">Join Discord</a>
-        <a href="#download">Download</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- HERO -->
-  <main id="top" class="hero">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div class="card hero-left" id="download">
-          <span class="tag"><i></i> Real machines. Live video. Remote control.</span>
-
-          <h1><span class="grad">ClawChampion</span></h1>
-          <p class="hero-kicker">Real arcade machines, remotely controlled.</p>
-
-          <p class="sub">
-            ClawChampion is a live remote arcade app. Use your phone to control physical coin pushers and claw machines while watching the machines through live video.
-          </p>
-          <p class="sub">Explore live rooms, follow each machine's instructions, and track your in-app GP and Champion progress.</p>
-
-          <div class="cta-row">
-            <a class="btn primary dl" href="https://play.google.com/store/apps/details?id=com.clawchampion.cc" target="_blank" rel="noopener">
-    Download Free on Google Play →
-</a>
-<a class="btn dl" href="https://apps.apple.com/us/app/clawchampion-coin-pusher/id6463124814" target="_blank" rel="noopener">
-  Download Free on App Store →
-</a>
-
-<!-- Discord moved below -->
-          </div>
-
-          <div class="support-note" id="support">
-            Prefer human help?
-<a href="https://wa.me/8615140565877" target="_blank" rel="noopener">WhatsApp Support</a>
-            <br/>
-            Or tap <b>Support</b> on the right side to chat with our AI.
-          </div>
-<div style="margin-top:14px;">
-  <a href="https://discord.gg/TbnewwnT8A" target="_blank" rel="noopener"
-     style="font-size:13px;opacity:.75;text-decoration:underline;">
-    Join our community on Discord
-  </a>
-</div>
-          <!-- Invitation removed; keep only one trust line -->
-          <div class="mini">
-            <span>Physical machines • Live rooms • In-app GP</span>
-          </div>
-        </div>
-
-        <div class="card hero-right">
-          <div class="video-shell" aria-label="ClawChampion hero video">
-            <video src="/real-machines.mp4" autoplay muted loop playsinline preload="metadata"></video>
-            <div class="video-badge">Live Moments • <b>Real Drops</b> • Pure Arcade</div>
-          </div>
-<div style="margin-top:10px;font-size:13px;color:#FFD84D;font-weight:600;">
-  Footage of physical machines and remote play.
-</div>
-          <div class="side-cards">
-            <div class="mini-card">
-              <strong>Real competition</strong>
-              <p>Follow in-app goals and rankings as you play.</p>
-            </div>
-            <div class="mini-card">
-              <strong>Built for trust</strong>
-              <p>Clear support flow: AI bot + human WhatsApp help.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <!-- FEATURES -->
-  <section id="features">
-    <div class="wrap">
-      <div class="section-title">
-        <h2>Why ClawChampion</h2>
-        <p>Arcade energy, modern UX.</p>
-      </div>
-
-      <div class="grid3">
-        <div class="feature">
-          <div class="icon">⚡</div>
-          <strong>Real machine control</strong>
-          <p>Watch real machine movement and make each control decision from your phone.</p>
-        </div>
-        <div class="feature">
-          <div class="icon">🏆</div>
-          <strong>Champion mindset</strong>
-          <p>Track your in-app progress and compare your results.</p>
-        </div>
-        <div class="feature">
-          <div class="icon">🛡️</div>
-          <strong>Help when something goes wrong</strong>
-          <p>Use in-app help or contact customer service with the room and time of the issue.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- HOW -->
-  <section id="how">
-    <div class="wrap">
-      <div class="section-title">
-        <h2>How it works</h2>
-        <p>A phone connects you to a physical arcade machine through live video.</p>
-      </div>
-
-      <div class="grid3">
-        <div class="feature">
-          <div class="icon">1</div>
-          <strong>Download</strong>
-          <p>Install from Google Play or the App Store.</p>
-        </div>
-        <div class="feature">
-          <div class="icon">2</div>
-          <strong>Check each room</strong>
-          <p>Review the current room instructions and GP cost in the app before playing.</p>
-        </div>
-        <div class="feature">
-          <div class="icon">3</div>
-          <strong>Play + improve</strong>
-          <p>Watch the live machine feed, use the room controls, and track your in-app progress. <a href="/how-it-works">See how the real coin pusher app works</a>.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq">
-    <div class="wrap">
-      <div class="section-title">
-        <h2>FAQ</h2>
-        <p>Fast answers. Clear rules.</p>
-      </div>
-
-      <div class="faq">
-        <details>
-          <summary>
-            Are ClawChampion's coin pushers real machines?
-            <span class="chev">⌄</span>
-          </summary>
-          <div class="ans">
-            Yes. Your phone sends controls to physical arcade machines, and the live room video shows the machine. The app may add digital interface elements. <a href="/real-vs-virtual">Learn how this differs from a virtual coin pusher</a>.
-          </div>
-        </details>
-        <details>
-          <summary>
-            How do I log in to ClawChampion?
-            <span class="chev">⌄</span>
-          </summary>
-          <div class="ans">
-            You can log in via Guest Login, Gmail Email Registration Login, or Social Account Login.
-          </div>
-        </details>
-
-        <details>
-          <summary>
-            How do I play the coin pusher?
-            <span class="chev">⌄</span>
-          </summary>
-          <div class="ans">
-            After inserting coins, push forward to drop more coins. Dropped coins are added directly to your GP balance.
-          </div>
-        </details>
-
-        <details>
-          <summary>
-            How do I play arcade games?
-            <span class="chev">⌄</span>
-          </summary>
-          <div class="ans">
-            Enter an arcade room and follow the room instructions. Read the instructions before starting.
-          </div>
-        </details>
-
-        <details>
-          <summary>
-            Unable to log in — what should I do?
-            <span class="chev">⌄</span>
-          </summary>
-          <div class="ans">
-            Check your network and ensure you have the latest version installed. If issues persist, try reinstalling the app.
-            For help, email: customerservice@clawchampion.com
-          </div>
-        </details>
-
-        <details>
-          <summary>
-            In-game controls or lag issues?
-            <span class="chev">⌄</span>
-          </summary>
-          <div class="ans">
-            If there is lag or missing buttons, use the in-room Fault button. If you believe there was GP loss, contact support with proof.
-          </div>
-        </details>
-
-        <details>
-          <summary>
-            Display issues (black screen / missing visuals)?
-            <span class="chev">⌄</span>
-          </summary>
-          <div class="ans">
-            Try restarting the room or the app. If it continues, contact support with screenshots or recordings.
-          </div>
-        </details>
-
-        <details>
-          <summary>
-            How do I get GP?
-            <span class="chev">⌄</span>
-          </summary>
-          <div class="ans">
-            GP is the in-app play unit. Check the current app for ways to obtain GP, prices, and any available promotions.
-          </div>
-        </details>
-
-        <details>
-          <summary>
-            Does ClawChampion currently ship physical prizes?
-            <span class="chev">⌄</span>
-          </summary>
-          <div class="ans">
-            No. Earlier versions offered prize shipping, but current ClawChampion gameplay does not offer physical-prize shipping. For a question about an older prize or order, contact <a href="mailto:customerservice@clawchampion.com">customer service</a> with the relevant details.
-          </div>
-        </details>
-
-        <details>
-          <summary>
-            Can GP be exchanged for cash or physical prizes?
-            <span class="chev">⌄</span>
-          </summary>
-          <div class="ans">
-            No. In the current version, GP is an in-app play unit and cannot be exchanged for cash or physical prizes. Check each room in the app for its current GP cost and rules.
-          </div>
-        </details>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="wrap">
-      <div class="foot">
-        <div>
-          <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
-            <img class="logo-img" src="logo.jpg" alt="ClawChampion" style="width:36px;height:36px;border-radius:12px;" />
-            <div>
-              <div style="font-weight:900;">ClawChampion</div>
-              <div class="small">Play the Arcade. Become the Champion.</div>
-            </div>
-          </div>
-
-          <div class="small">
-            Customer service email: <a href="mailto:customerservice@clawchampion.com">customerservice@clawchampion.com</a><br/>
-            WhatsApp Support: <a href="https://wa.me/8615140565877" target="_blank" rel="noopener">Chat on WhatsApp</a>
-          </div>
-          <div class="small">
-            Official channels: <a href="https://www.youtube.com/@ClawChampionOfficial" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/clawchampionapp/" target="_blank" rel="noopener">Instagram</a>
-          </div>
-          <div class="small">App Store seller: Hong Kong Catcher Technology Co., Limited</div>
-          <div style="margin-top:10px; font-size:14px; font-weight:700; color:#ffffff; line-height:1.5;">
-            This website is operated by Hong Kong Catcher Technology Co., Limited
-          </div>
-          <div class="small" style="margin-top:4px; line-height:1.5;">
-            Registered Entity: HONG KONG CATCHER TECHNOLOGY CO., LIMITED (Hong Kong BR No. 75425924) · UNIT 1002, 10/F., PERFECT COMMERCIAL BUILDING, 20 AUSTIN AVENUE, TSIM SHA TSUI, KOWLOON, HONG KONG
-          </div>
-        </div>
-
-        <div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
-            <a class="pill" href="https://play.google.com/store/apps/details?id=com.clawchampion.cc" target="_blank" rel="noopener">Google Play</a>
-            <a class="pill" href="https://apps.apple.com/us/app/clawchampion-coin-pusher/id6463124814" target="_blank" rel="noopener">App Store</a>
-            <a class="pill primary" href="https://discord.gg/TbnewwnT8A" target="_blank" rel="noopener">Discord</a>
-          </div>
-          <div class="small" style="text-align:right; margin-top:10px;">
-            <a href="/how-it-works">Real remote arcade</a> · <a href="/real-vs-virtual">Real vs virtual</a>
-          </div>
-          <div class="small" style="text-align:right; margin-top:10px;">
-            <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Use</a>
-          </div>
-          <div class="small" style="text-align:right; margin-top:10px;">
-            © 2026 Hong Kong Catcher Technology Co., Limited. All rights reserved.
-          </div>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Support Hub (Floating) -->
-  <div class="support-hub" aria-label="Support Hub">
-    <div class="support-hub__hint">Need help? Tap Support</div>
-
-    <div class="support-hub__panel" id="supportPanel">
-      <div class="support-hub__header">
-        <strong>Support</strong>
-        <button class="support-hub__close" id="supportClose" aria-label="Close">✕</button>
-      </div>
-      <div class="support-hub__body">
-        <a class="support-hub__btn" href="#" id="openChatbase">
-          <span class="support-hub__dot" aria-hidden="true"></span>
-          <div>
-            Chat with AI Support
-            <small>Fast answers for common questions</small>
-          </div>
-        </a>
-
-        <a class="support-hub__btn" href="https://wa.me/8615140565877" target="_blank" rel="noopener">
-          <span class="support-hub__dot wa" aria-hidden="true"></span>
-          <div>
-            WhatsApp Human Support
-            <small>Tap to chat on WhatsApp</small>
-          </div>
-        </a>
-      </div>
-    </div>
-
-    <button class="support-hub__fab" id="supportFab" aria-label="Open Support">
-      <span class="support-hub__dot" aria-hidden="true"></span>
-      Support
-    </button>
-  </div>
-
+<title>Coin Pusher App | Play Real Coin Pushers Online | ClawChampion</title>
+<meta name="description" content="Play a real coin pusher online with a live view from your phone. Time your drop, watch the tower tumble and meet Champion Pets on Android.">
+<meta name="theme-color" content="#100c21">
+<link rel="canonical" href="https://www.clawchampion.com/">
+<link rel="alternate" hreflang="en" href="https://www.clawchampion.com/">
+<link rel="alternate" hreflang="zh-Hant" href="https://www.clawchampion.com/zh-hant">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.clawchampion.com/zh-hans">
+<link rel="alternate" hreflang="ja" href="https://www.clawchampion.com/ja">
+<link rel="alternate" hreflang="ko" href="https://www.clawchampion.com/ko">
+<link rel="alternate" hreflang="es" href="https://www.clawchampion.com/es">
+<link rel="alternate" hreflang="pt-BR" href="https://www.clawchampion.com/pt-br">
+<link rel="alternate" hreflang="fr" href="https://www.clawchampion.com/fr">
+<link rel="alternate" hreflang="de" href="https://www.clawchampion.com/de">
+<link rel="alternate" hreflang="it" href="https://www.clawchampion.com/it">
+<link rel="alternate" hreflang="id" href="https://www.clawchampion.com/id">
+<link rel="alternate" hreflang="th" href="https://www.clawchampion.com/th">
+<link rel="alternate" hreflang="vi" href="https://www.clawchampion.com/vi">
+<link rel="alternate" hreflang="ar" href="https://www.clawchampion.com/ar">
+<link rel="alternate" hreflang="tr" href="https://www.clawchampion.com/tr">
+<link rel="alternate" hreflang="ru" href="https://www.clawchampion.com/ru">
+<link rel="alternate" hreflang="x-default" href="https://www.clawchampion.com/">
+<link rel="icon" href="favicon.jpg" type="image/jpeg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ClawChampion">
+<meta property="og:title" content="Coin Pusher App | Play Real Coin Pushers Online | ClawChampion">
+<meta property="og:description" content="Play a real coin pusher online with a live view from your phone. Time your drop, watch the tower tumble and meet Champion Pets on Android.">
+<meta property="og:url" content="https://www.clawchampion.com/">
+<meta property="og:image" content="https://www.clawchampion.com/assets/keyart.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="machines.css"><link rel="stylesheet" href="quiz.css"><link rel="stylesheet" href="nearby.css"><link rel="stylesheet" href="arcade.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.clawchampion.com/#org", "name": "ClawChampion", "legalName": "Hong Kong Catcher Technology Co., Limited", "address": {"@type": "PostalAddress", "streetAddress": "Unit 1002, 10/F., Perfect Commercial Building, 20 Austin Avenue, Tsim Sha Tsui", "addressLocality": "Kowloon", "addressCountry": "HK"}, "identifier": {"@type": "PropertyValue", "propertyID": "Hong Kong BR No.", "value": "75425924"}, "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "customerservice@clawchampion.com"}, "email": "customerservice@clawchampion.com", "url": "https://www.clawchampion.com/", "logo": "https://www.clawchampion.com/assets/brand.webp", "sameAs": ["https://apps.apple.com/us/app/clawchampion-coin-pusher/id6463124814", "https://play.google.com/store/apps/details?id=com.clawchampion.cc", "https://discord.gg/TbnewwnT8A", "https://www.youtube.com/@ClawChampionOfficial", "https://www.instagram.com/clawchampionapp/"]}, {"@type": "ItemList", "name": "23 coin pushers", "numberOfItems": 23, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sky Tower", "image": "https://www.clawchampion.com/assets/machines/sky-tower.webp", "description": "Follow the edges of the two coin towers to spot the narrow gap between them."}, {"@type": "ListItem", "position": 2, "name": "Super Circus", "image": "https://www.clawchampion.com/assets/machines/super-circus.webp", "description": "Striped circus pillars flank a crowded upper shelf where a few coins hang over the edge."}, {"@type": "ListItem", "position": 3, "name": "Arctic Kingdom", "image": "https://www.clawchampion.com/assets/machines/arctic-kingdom.webp", "description": "A polar bear stands beneath green northern lights, its white fur bright against icy peaks."}, {"@type": "ListItem", "position": 4, "name": "Rainbow Kingdom", "image": "https://www.clawchampion.com/assets/machines/rainbow-kingdom.webp", "description": "Warm gold on the left gives way to cool silver across two overlapping layers of coins."}, {"@type": "ListItem", "position": 5, "name": "Dream Castle", "image": "https://www.clawchampion.com/assets/machines/dream-castle.webp", "description": "Violet castle turrets flank a silver tray with two narrow rails running down the middle."}, {"@type": "ListItem", "position": 6, "name": "Deep Treasure", "image": "https://www.clawchampion.com/assets/machines/deep-treasure.webp", "description": "An open shell cradles a glowing pearl among coral and the ruins of an underwater city."}, {"@type": "ListItem", "position": 7, "name": "Pirate World", "image": "https://www.clawchampion.com/assets/machines/pirate-world.webp", "description": "Look for the red sails and the row of amber balls along the front of the tray."}, {"@type": "ListItem", "position": 8, "name": "Spirit Beads II", "image": "https://www.clawchampion.com/assets/machines/spirit-beads-ii.webp", "description": "A blue dragon curls against a golden disc, with a purple pearl marking the second edition."}, {"@type": "ListItem", "position": 9, "name": "Lightning Power", "image": "https://www.clawchampion.com/assets/machines/lightning-power.webp", "description": "A lightning bolt marks this bronze cabinet, with rounded amber balls nestled between curved metal rails."}, {"@type": "ListItem", "position": 10, "name": "Journey to the West", "image": "https://www.clawchampion.com/assets/machines/journey-to-the-west.webp", "description": "A golden staff and misty mountains frame a row of tiny travelers above the tray."}, {"@type": "ListItem", "position": 11, "name": "Spirit Beads", "image": "https://www.clawchampion.com/assets/machines/spirit-beads.webp", "description": "Blue light washes over the tray, and a jade orb in a gold frame echoes the dragons above."}, {"@type": "ListItem", "position": 12, "name": "Magician", "image": "https://www.clawchampion.com/assets/machines/magician.webp", "description": "Above the purple top hat, a dark gap separates two shelves packed with coins."}, {"@type": "ListItem", "position": 13, "name": "Ice Cream", "image": "https://www.clawchampion.com/assets/machines/ice-cream.webp", "description": "A giant strawberry sundae rises above candy hills, with a tiny rainbow cone tucked to one side."}, {"@type": "ListItem", "position": 14, "name": "Gold No. 1", "image": "https://www.clawchampion.com/assets/machines/gold-no1.webp", "description": "A faceted gold trophy stands out against deep red velvet tones and a purple coin bed."}, {"@type": "ListItem", "position": 15, "name": "Pirate Captain", "image": "https://www.clawchampion.com/assets/machines/pirate-captain.webp", "description": "Blue side panels and a feathered captain’s hat frame a wide shelf of overlapping silver coins."}, {"@type": "ListItem", "position": 16, "name": "Egyptian Treasure", "image": "https://www.clawchampion.com/assets/machines/egyptian-treasure.webp", "description": "A golden sphinx sits between sunlit pyramids, with a turquoise scarab catching the light below."}, {"@type": "ListItem", "position": 17, "name": "Fortune Double Blast", "image": "https://www.clawchampion.com/assets/machines/fortune-double-blast.webp", "description": "Twin red fireworks fan out above curved golden roofs hung with glowing lanterns."}, {"@type": "ListItem", "position": 18, "name": "Happy 30s", "image": "https://www.clawchampion.com/assets/machines/happy-30s.webp", "description": "An oversized gold stopwatch tilts over a winding racetrack lined with bright pennants."}, {"@type": "ListItem", "position": 19, "name": "Versatile Clown", "image": "https://www.clawchampion.com/assets/machines/versatile-clown.webp", "description": "A bright red nose and a tiny blue hat stand out against striped circus tents."}, {"@type": "ListItem", "position": 20, "name": "Kick Mania", "image": "https://www.clawchampion.com/assets/machines/kick-mania.webp", "description": "A flaming football streaks toward the net, trailing orange sparks across the blue stadium."}, {"@type": "ListItem", "position": 21, "name": "Stone Age", "image": "https://www.clawchampion.com/assets/machines/stone-age.webp", "description": "A woolly mammoth curls its trunk beside a smoking volcano in warm sunset colors."}, {"@type": "ListItem", "position": 22, "name": "Demon City Adventure", "image": "https://www.clawchampion.com/assets/machines/demon-city-adventure.webp", "description": "Violet lightning lights up a gothic castle with a tall amber window at its heart."}, {"@type": "ListItem", "position": 23, "name": "Joker Mania", "image": "https://www.clawchampion.com/assets/machines/joker-mania.webp", "description": "A masked jester grins beneath a purple cap tipped with two golden bells."}]}, {"@type": "WebSite", "name": "ClawChampion", "url": "https://www.clawchampion.com/", "publisher": {"@id": "https://www.clawchampion.com/#org"}}, {"@type": "MobileApplication", "name": "ClawChampion", "operatingSystem": "Android, iOS", "applicationCategory": "GameApplication", "downloadUrl": ["https://play.google.com/store/apps/details?id=com.clawchampion.cc", "https://apps.apple.com/us/app/clawchampion-coin-pusher/id6463124814"], "description": "Play a real coin pusher online with a live view from your phone. Time your drop, watch the tower tumble and meet Champion Pets on Android.", "image": "https://www.clawchampion.com/assets/keyart.webp", "publisher": {"@id": "https://www.clawchampion.com/#org"}}, {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Do I control a real machine?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pick a live room and tap to operate the physical coin pusher. Video may lag slightly behind your tap."}}, {"@type": "Question", "name": "What are GP?", "acceptedAnswer": {"@type": "Answer", "text": "GP are virtual game points. Each machine shows a fixed GP cost per action. Gameplay can change your in-game balance. In-app purchases are optional."}}, {"@type": "Question", "name": "Can I win money or physical prizes?", "acceptedAnswer": {"@type": "Answer", "text": "No. ClawChampion is for entertainment. There is no real-money betting, cash-out or exchange of GP for cash or physical prizes. Outcomes are not guaranteed."}}, {"@type": "Question", "name": "Can I change my Champion Pet?", "acceptedAnswer": {"@type": "Answer", "text": "In the current version, you can preview all three before choosing. Once confirmed, your pet stays with your account. You can change its look, but you can’t switch to a different pet."}}, {"@type": "Question", "name": "How can I get help?", "acceptedAnswer": {"@type": "Answer", "text": "If a room stops responding, pause play. Send the room name, time, time zone and device model to our support team. Do not send passwords or payment details."}}]}]}</script>
+</head><body id="home" class="front">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NJ35GM2Z"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><header><div class="wrap navrow"><a class="logo" data-page href="index.html" aria-label="ClawChampion" dir="ltr"><img src="assets/brand.webp" width="45" height="45" alt=""><span>Claw<b>Champion</b></span></a>
+ <nav id="nav"><a data-page href="#home" class=active>Home</a><a data-page href="#features">How to play</a><a data-page href="#arcade">Arcade</a><a data-page href="#pets">Champion Pets</a><a data-page href="#guides">Arcade guide</a><a data-page href="#faq">FAQ</a></nav>
+ <div class="actions"><details id="languages"><summary aria-label="Language"><svg class="ic globe" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg><span>EN</span><svg class="ic chev" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="options" dir="ltr"><a data-page hreflang="en" lang="en" href="index.html" aria-current=true>English<svg class="ic check" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="m4 12 5 5L20 6"/></svg></a><a data-page hreflang="zh-Hant" lang="zh-Hant" href="zh-hant.html">繁體中文</a><a data-page hreflang="zh-Hans" lang="zh-Hans" href="zh-hans.html">简体中文</a><a data-page hreflang="ja" lang="ja" href="ja.html">日本語</a><a data-page hreflang="ko" lang="ko" href="ko.html">한국어</a><a data-page hreflang="es" lang="es" href="es.html">Español</a><a data-page hreflang="pt-BR" lang="pt-BR" href="pt-br.html">Português (Brasil)</a><a data-page hreflang="fr" lang="fr" href="fr.html">Français</a><a data-page hreflang="de" lang="de" href="de.html">Deutsch</a><a data-page hreflang="it" lang="it" href="it.html">Italiano</a><a data-page hreflang="id" lang="id" href="id.html">Bahasa Indonesia</a><a data-page hreflang="th" lang="th" href="th.html">ไทย</a><a data-page hreflang="vi" lang="vi" href="vi.html">Tiếng Việt</a><a data-page hreflang="ar" lang="ar" href="ar.html">العربية</a><a data-page hreflang="tr" lang="tr" href="tr.html">Türkçe</a><a data-page hreflang="ru" lang="ru" href="ru.html">Русский</a></div></details>
+ <a href="#download" class="cta" data-install><svg class="ic download" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Download</a>
+ <button class="menu-btn" aria-controls="nav" aria-label="Menu" aria-expanded="false"><svg class="ic menu" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg><svg class="ic x" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div></div></header>
+<main><section class="hero" aria-label="ClawChampion"><div class="art" aria-hidden="true"><img fetchpriority="high" src="assets/keyart.webp" width="1902" height="827" alt=""><video id="hero-motion" data-path="assets/champion-loop.mp4" loop muted playsinline disablepictureinpicture preload="none" tabindex="-1"></video></div><button class="motion-toggle" hidden aria-label="Pause animation" data-pause="Pause animation" data-resume="Play animation"><svg viewBox="0 0 20 20" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M5 3h3v14H5zM12 3h3v14h-3z"/></svg><svg class="ic play" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 4.7Q7 3 8.5 4L20 11q1.5 1 0 2L8.5 20Q7 21 7 19.3Z" fill="currentColor" stroke-width="1.2"/></svg></button><div class="wrap"><div class="hero-copy">
+ <p class="overline live"><i></i>Live coin pushers</p>
+ <h1><span>Push like a</span> <em>Champion.</em></h1>
+ <p class="pitch">Control real coin pushers from your phone. Watch the tower fall, live. Meet the Champion Pets.</p>
+ <div class="badges" dir="ltr"><a href="https://apps.apple.com/us/app/clawchampion-coin-pusher/id6463124814" class="ios dl" data-store="apple" data-position="hero" aria-label="ClawChampion · App Store" rel="noopener" target="_blank"><img src="assets/apple.svg" width="120" height="40" alt="App Store"></a>
+ <a href="https://play.google.com/store/apps/details?id=com.clawchampion.cc" class="google dl" data-store="google" data-position="hero" aria-label="ClawChampion · Google Play" rel="noopener" target="_blank"><img src="assets/play.png" width="680" height="200" alt="Google Play"></a></div>
+ <div class="hero-links"><a class="watch" data-film href="assets/champion-film.mp4"><span><svg class="ic play" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 4.7Q7 3 8.5 4L20 11q1.5 1 0 2L8.5 20Q7 21 7 19.3Z" fill="currentColor" stroke-width="1.2"/></svg></span>Watch trailer<time dir="ltr" datetime="PT33S">0:33</time></a><a href="#machines" class="browse-machines">See 23 machines<svg class="ic arrow" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+ </div></div></section><section class="how section" id="features"><div class="wrap two">
+ <div><p class="overline">Inside the arcade</p><h2>Your tap. A real machine.</h2><ol><li><div><h3>Pick a room</h3><p>Find a tower you like. Check the GP cost per move before joining.</p></div></li><li><div><h3>Time your drop</h3><p>Watch the shelf move. Tap once to send a coin into the real machine.</p></div></li><li><div><h3>Watch it unfold</h3><p>Follow the coin on live video. A wobble, a lean, then maybe the whole stack goes.</p></div></li></ol></div>
+ <div class="movie"><a href="assets/champion-film.mp4" data-film aria-label="Watch trailer"><img src="assets/poster.jpg" loading="lazy" width="1600" height="900" alt="ClawChampion in action"><span class="play-circle"><svg class="ic play" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 4.7Q7 3 8.5 4L20 11q1.5 1 0 2L8.5 20Q7 21 7 19.3Z" fill="currentColor" stroke-width="1.2"/></svg></span><span class="caption">ClawChampion in action<time dir="ltr">0:33</time></span></a>
+ <div class="verified"><svg class="ic download" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>10K+ downloads on Google Play</div><div class="limit"><svg class="ic shield" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 3.8 5v6.1Q4 18 12 22q8-4 8.2-10.9V5Z"/><path d="m8 12 2.5 2.5L16 9"/></svg>Entertainment only. No real-money gambling. No cash or physical prizes. Optional in-app purchases.</div></div></div></section>
+ <dialog id="film" aria-label="ClawChampion in action"><button class="close" aria-label="Close"><svg class="ic x" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+ <div class="voicebar"><span>Voice</span><div dir="ltr" class="voice-options" role="group" aria-label="Voice"><button data-sound="en" aria-pressed="true" lang="en">English <small>ZH-Hant subs</small></button><button data-sound="zh-Hant" aria-pressed="false" lang="en">Mandarin <small>EN subs</small></button></div></div>
+ <video id="trailer" preload="none" controls playsinline poster="assets/poster.jpg" src="assets/champion-film.mp4" aria-label="ClawChampion in action"><track kind="subtitles" srclang="zh-Hant" label="繁體中文" src="data:text/vtt;charset=utf-8,WEBVTT%0A%0A00%3A00%3A00.120%20--%3E%2000%3A00%3A03.040%0A%E4%BD%A0%E4%B9%9F%E5%9C%A8%E7%AD%89%EF%BC%8C%E9%80%99%E4%B8%80%E6%9E%9A%E6%9C%83%E4%B8%8D%E6%9C%83%E8%AE%93%E5%AE%83%E5%80%92%EF%BC%9F%0A%0A00%3A00%3A03.170%20--%3E%2000%3A00%3A06.560%0A%E6%89%93%E9%96%8B%20ClawChampion%EF%BC%8C%E7%94%A8%E6%89%8B%E6%A9%9F%0A%0A00%3A00%3A06.580%20--%3E%2000%3A00%3A08.380%0A%E5%B0%B1%E8%83%BD%E6%93%8D%E6%8E%A7%E7%9C%9F%E6%AD%A3%E7%9A%84%E6%8E%A8%E5%B9%A3%E6%A9%9F%E3%80%82%0A%0A00%3A00%3A08.730%20--%3E%2000%3A00%3A13.000%0A%E7%9C%8B%E6%BA%96%E6%99%82%E6%A9%9F%EF%BC%8C%E8%BC%95%E8%BC%95%E4%B8%80%E9%BB%9E%EF%BC%8C%E7%9C%8B%E5%AE%83%E4%B8%80%E8%B7%AF%E5%BE%80%E5%89%8D%E6%8E%A8%E3%80%82%0A%0A00%3A00%3A14.000%20--%3E%2000%3A00%3A17.600%0A%E5%9C%A8%E5%AE%89%E5%8D%93%E7%89%88%EF%BC%8C%E9%82%84%E8%83%BD%E5%9F%B9%E9%A4%8A%E4%BD%A0%E7%9A%84%E5%86%A0%E8%BB%8D%E6%88%B0%E5%AF%B5%E3%80%82%0A%0A00%3A00%3A18.650%20--%3E%2000%3A00%3A22.030%0A%E7%9C%8B%EF%BC%8C%E5%B9%A3%E5%A1%94%E5%9C%A8%E6%99%83%E4%BA%86%E3%80%82%E5%86%8D%E4%B8%80%E4%B8%8B%EF%BC%9F%0A%0A00%3A00%3A25.920%20--%3E%2000%3A00%3A29.260%0A%E9%80%99%E4%B8%80%E5%88%BB%EF%BC%8C%E5%85%A9%E5%80%8B%E4%BA%BA%E4%B8%80%E8%B5%B7%E7%9C%8B%E6%9B%B4%E9%81%8E%E7%99%AE%E3%80%82%0A%0A00%3A00%3A29.530%20--%3E%2000%3A00%3A32.520%0AClawChampion%EF%BC%8C%E7%B2%BE%E6%BA%96%E4%B8%80%E6%8E%A8%EF%BC%8C%E6%8C%91%E6%88%B0%E5%86%A0%E8%BB%8D%EF%BC%81%0A%0A" default><track kind="subtitles" srclang="en" label="English" src="data:text/vtt;charset=utf-8,WEBVTT%0A%0A00%3A00%3A00.120%20--%3E%2000%3A00%3A03.040%0AEver%20held%20your%20breath%20over%20one%20little%20coin%3F%0A%0A00%3A00%3A03.170%20--%3E%2000%3A00%3A06.560%0AWith%20ClawChampion%2C%20you%20control%20a%20real%20coin%20pusher%0A%0A00%3A00%3A06.580%20--%3E%2000%3A00%3A08.380%0Aright%20from%20your%20phone.%0A%0A00%3A00%3A08.730%20--%3E%2000%3A00%3A13.000%0ATime%20your%20tap%2C%20drop%20a%20coin%2C%20and%20watch%20it%20all%20unfold%20live.%0A%0A00%3A00%3A14.000%20--%3E%2000%3A00%3A17.600%0AOn%20Android%2C%20you%20can%20even%20train%20your%20own%20Champion%20Pet.%0A%0A00%3A00%3A18.650%20--%3E%2000%3A00%3A22.030%0ASee%20that%20tower%20wobble%3F%20Wait%20for%20it%E2%80%A6%0A%0A00%3A00%3A25.920%20--%3E%2000%3A00%3A29.260%0ANow%20that%E2%80%99s%20a%20moment%20worth%20sharing.%0A%0A00%3A00%3A29.530%20--%3E%2000%3A00%3A32.520%0AClawChampion.%20Push%20like%20a%20Champion.%0A%0A" ></video><div class="dramatic">Real machine footage with dramatized player scenes. Shown on Android. Features vary by version and region.</div></dialog><section id="arcade" class="wrap section"><div class="arc-inner"><span id="machines"></span><span id="quiz"></span><span id="nearby"></span><div class="arc-top"><div><p class="overline">ClawChampion Arcade</p><h2>Explore the arcade.</h2></div><div role="tablist" aria-label="Arcade" class="arc-tabs"><button id="tab-machines" data-club="machines" role="tab" aria-controls="club-machines" aria-selected="true" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Coin pushers</button><button id="tab-quiz" data-club="quiz" role="tab" aria-controls="club-quiz" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="M8 10 4 2h5l3 6 3-6h5l-4 8M12 14v2"/></svg>Take the quiz</button><button id="tab-nearby" data-club="nearby" role="tab" aria-controls="club-nearby" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Find arcades</button></div></div><div id="club-machines" data-panel="machines" role="tabpanel" aria-labelledby="tab-machines" ><div class="mc-wrap"><div class="mc-heading"><h3>23 coin pushers</h3><span>Open a cover to see what sets each machine apart. Check the app for available rooms.</span></div>
+ <ul class="mc-tiles" id="mc-tiles"><li><button class="mc-tile" data-insight="Watch the base of each tower for a full push. Does one side start moving before the other?" type="button" aria-haspopup="dialog" aria-label="Sky Tower" aria-describedby="intro-1">
+  <img loading="lazy" decoding="async" src="assets/machines/sky-tower.webp" width="600" height="600" alt="Sky Tower" lang="en">
+  <span><svg class="ic plus" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></span></button><p id="intro-1" class="mc-summary">Follow the edges of the two coin towers to spot the narrow gap between them.</p></li><li><button class="mc-tile" data-insight="Watch a coin that’s halfway over the lip. Does its neighbor move first?" type="button" aria-haspopup="dialog" aria-label="Super Circus" aria-describedby="intro-8">
+  <img loading="lazy" decoding="async" src="assets/machines/super-circus.webp" width="600" height="600" alt="Super Circus" lang="en">
+  <span><svg class="ic plus" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></span></button><p id="intro-8" class="mc-summary">Striped circus pillars flank a crowded upper shelf where a few coins hang over the edge.</p></li><li><button class="mc-tile" data-insight="Try a change of scenery. Compare the cool polar colors with the desert gold of Egyptian Treasure." type="button" aria-haspopup="dialog" aria-label="Arctic Kingdom" aria-describedby="intro-14">
+  <img loading="lazy" decoding="async" src="assets/machines/arctic-kingdom.webp" width="600" height="600" alt="Arctic Kingdom" lang="en">
+  <span><svg class="ic plus" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></span></button><p id="intro-14" class="mc-summary">A polar bear stands beneath green northern lights, its white fur bright against icy peaks.</p></li><li><button class="mc-tile" data-insight="Pick one overlapping pair near the front edge and watch how it separates as the shelf retreats." type="button" aria-haspopup="dialog" aria-label="Rainbow Kingdom" aria-describedby="intro-5">
+  <img loading="lazy" decoding="async" src="assets/machines/rainbow-kingdom.webp" width="600" height="600" alt="Rainbow Kingdom" lang="en">
+  <span><svg class="ic plus" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></span></button><p id="intro-5" class="mc-summary">Warm gold on the left gives way to cool silver across two overlapping layers of coins.</p></li><li><button class="mc-tile" data-insight="Use a rail as a fixed reference to spot even a tiny shift in the coins." type="button" aria-haspopup="dialog" aria-label="Dream Castle" aria-describedby="intro-9">
+  <img loading="lazy" decoding="async" src="assets/machines/dream-castle.webp" width="600" height="600" alt="Dream Castle" lang="en">
+  <span><svg class="ic plus" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></span></button><p id="intro-9" class="mc-summary">Violet castle turrets flank a silver tray with two narrow rails running down the middle.</p></li><li><button class="mc-tile" data-insight="Stay underwater for a while. Compare this pearl theme with the blue dragons of Spirit Beads." type="button" aria-haspopup="dialog" aria-label="Deep Treasure" aria-describedby="intro-11">
+  <img loading="lazy" decoding="async" src="assets/machines/deep-treasure.webp" width="600" height="600" alt="Deep Treasure" lang="en">
+  <span><svg class="ic plus" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></span></button><p id="intro-11" class="mc-summary">An open shell cradles a glowing pearl among coral and the ruins of an underwater city.</p></li><li><button class="mc-tile" data-insight="Watch the space between a ball and the nearest coin for one full cycle." type="button" aria-haspopup="dialog" aria-label="Pirate World" aria-describedby="intro-18">
+  <img loading="lazy" decoding="async" src="assets/machines/pirate-world.webp" width="600" height="600" alt="Pirate World" lang="en">
+  <span><svg class="ic plus" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></span></button><p id="intro-18" class="mc-summary">Look for the red sails and the row of amber balls along the front of the tray.</p></li><li><button class="mc-tile" data-insight="Seen the first Spirit Beads? Compare the two live views and see how the coin beds differ." type="button" aria-haspopup="dialog" aria-label="Spirit Beads II" aria-describedby="intro-4">
+  <img loading="lazy" decoding="async" src="assets/machines/spirit-beads-ii.webp" width="600" height="600" alt="Spirit Beads II" lang="en">
+  <span><svg class="ic plus" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></span></button><p id="intro-4" class="mc-summary">A blue dragon curls against a golden disc, with a purple pearl marking the second edition.</p></li><li><button class="mc-tile" data-insight="Try following a single amber ball as the coins shuffle beneath it." type="button" aria-haspopup="dialog" aria-label="Lightning Power" aria-describedby="intro-2">
+  <img loading="lazy" decoding="async" src="assets/machines/lightning-power.webp" width="600" height="600" alt="Lightning Power" lang="en">
+  <span><svg class="ic plus" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></span></button><p id="intro-2" class="mc-summary">A lightning bolt marks this bronze cabinet, with rounded amber balls nestled between curved metal rails.</p></li><li><button class="mc-tile" data-insight="Look past the travelers to the front row. Which part of the pile changes first?" type="button" aria-haspopup="dialog" aria-label="Journey to the West" aria-describedby="intro-6">
+  <img loading="lazy" decoding="async" src="assets/machines/journey-to-the-west.webp" width="600" height="600" alt="Journey to the West" lang="en">
+  <span><svg class="ic plus" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></span></button><p id="intro-6" class="mc-summary">A golden staff and misty mountains frame a row of tiny travelers above the tray.</p></li><li><button class="mc-tile" data-insight="Start with the jade orb edition, then find the purple orb in Spirit Beads II. Which tray is easier for you to follow?" type="button" aria-haspopup="dialog" aria-label="Spirit Beads" aria-describedby="intro-3">
+  <img loading="lazy" decoding="async" src="assets/machines/spirit-beads.webp" width="600" height="600" alt="Spirit Beads" lang="en">
+  <span><svg class="ic plus" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></span></button><p id="intro-3" class="mc-summary">Blue light washes over the tray, and a jade orb in a gold frame echoes the dragons above.</p></li><li><button class="mc-tile" data-insight="Can you follow one coin all the way from the upper shelf to the lower one?" type="button" aria-haspopup="dialog" aria-label="Magician" aria-describedby="intro-7">
+  <img loading="lazy" decoding="async" src="assets/machines/magician.webp" width="600" height="600" alt="Magician" lang="en">
+  <span><svg class="ic plus" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></span></button><p id="intro-7" class="mc-summary">Above the purple top hat, a dark gap separates two shelves packed with coins.</p></li><li><button class="mc-tile" data-insight="Like bright, playful cabinets? Pair this candy theme with a visit to Super Circus." type="button" aria-haspopup="dialog" aria-label="Ice Cream" aria-describedby="intro-10">
+  <img loading="lazy" decoding="async" src="assets/machines/ice-cream.webp" width="600" height="600" alt="Ice Cream" lang="en">
+  <span><svg class="ic plus" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></span></button><p id="intro-10" class="mc-summary">A giant strawberry sundae rises above candy hills, with a tiny rainbow cone tucked to one side.</p></li><li><button class="mc-tile" data-insight="Start with the purple tray. Following a single bright edge makes it easier to see tiny movements." type="button" aria-haspopup="dialog" aria-label="Gold No. 1" aria-describedby="intro-12">
+  <img loading="lazy" decoding="async" src="assets/machines/gold-no1.webp" width="600" height="600" alt="Gold No. 1" lang="en">
+  <span><svg class="ic plus" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></span></button><p id="intro-12" class="mc-summary">A faceted gold trophy stands out against deep red velvet tones and a purple coin bed.</p></li><li><button class="mc-tile" data-insight="Into pirate themes? Look for the blue sides here, then the red sails of Pirate World." type="button" aria-haspopup="dialog" aria-label="Pirate Captain" aria-describedby="intro-13">
+  <img loading="lazy" decoding="async" src="assets/machines/pirate-captain.webp" width="600" height="600" alt="Pirate Captain" lang="en">
+  <span><svg class="ic plus" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></span></button><p id="intro-13" class="mc-summary">Blue side panels and a feathered captain’s hat frame a wide shelf of overlapping silver coins.</p></li><li><button class="mc-tile" data-insight="Explore two ancient worlds. Start in Egypt, then look for the mammoth in Stone Age." type="button" aria-haspopup="dialog" aria-label="Egyptian Treasure" aria-describedby="intro-15">
+  <img loading="lazy" decoding="async" src="assets/machines/egyptian-treasure.webp" width="600" height="600" alt="Egyptian Treasure" lang="en">
+  <span><svg class="ic plus" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></span></button><p id="intro-15" class="mc-summary">A golden sphinx sits between sunlit pyramids, with a turquoise scarab catching the light below.</p></li><li><button class="mc-tile" data-insight="Prefer festive colors? Find the lanterns here and the bright striped pillars in Super Circus." type="button" aria-haspopup="dialog" aria-label="Fortune Double Blast" aria-describedby="intro-16">
+  <img loading="lazy" decoding="async" src="assets/machines/fortune-double-blast.webp" width="600" height="600" alt="Fortune Double Blast" lang="en">
+  <span><svg class="ic plus" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></span></button><p id="intro-16" class="mc-summary">Twin red fireworks fan out above curved golden roofs hung with glowing lanterns.</p></li><li><button class="mc-tile" data-insight="Try keeping time with a full push and return. Where is the shelf when a coin settles?" type="button" aria-haspopup="dialog" aria-label="Happy 30s" aria-describedby="intro-17">
+  <img loading="lazy" decoding="async" src="assets/machines/happy-30s.webp" width="600" height="600" alt="Happy 30s" lang="en">
+  <span><svg class="ic plus" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></span></button><p id="intro-17" class="mc-summary">An oversized gold stopwatch tilts over a winding racetrack lined with bright pennants.</p></li><li><button class="mc-tile" data-insight="Follow the big top theme from this smiling clown to the striped pillars of Super Circus." type="button" aria-haspopup="dialog" aria-label="Versatile Clown" aria-describedby="intro-19">
+  <img loading="lazy" decoding="async" src="assets/machines/versatile-clown.webp" width="600" height="600" alt="Versatile Clown" lang="en">
+  <span><svg class="ic plus" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></span></button><p id="intro-19" class="mc-summary">A bright red nose and a tiny blue hat stand out against striped circus tents.</p></li><li><button class="mc-tile" data-insight="If you like sports themes, look for the soccer ball here and the running track in Happy 30s." type="button" aria-haspopup="dialog" aria-label="Kick Mania" aria-describedby="intro-20">
+  <img loading="lazy" decoding="async" src="assets/machines/kick-mania.webp" width="600" height="600" alt="Kick Mania" lang="en">
+  <span><svg class="ic plus" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></span></button><p id="intro-20" class="mc-summary">A flaming football streaks toward the net, trailing orange sparks across the blue stadium.</p></li><li><button class="mc-tile" data-insight="Go back in time with the mammoth, then visit the pyramids of Egyptian Treasure." type="button" aria-haspopup="dialog" aria-label="Stone Age" aria-describedby="intro-21">
+  <img loading="lazy" decoding="async" src="assets/machines/stone-age.webp" width="600" height="600" alt="Stone Age" lang="en">
+  <span><svg class="ic plus" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></span></button><p id="intro-21" class="mc-summary">A woolly mammoth curls its trunk beside a smoking volcano in warm sunset colors.</p></li><li><button class="mc-tile" data-insight="Compare two castles. This one is all lightning and tall spires. Dream Castle glows violet." type="button" aria-haspopup="dialog" aria-label="Demon City Adventure" aria-describedby="intro-22">
+  <img loading="lazy" decoding="async" src="assets/machines/demon-city-adventure.webp" width="600" height="600" alt="Demon City Adventure" lang="en">
+  <span><svg class="ic plus" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></span></button><p id="intro-22" class="mc-summary">Violet lightning lights up a gothic castle with a tall amber window at its heart.</p></li><li><button class="mc-tile" data-insight="Compare this masked jester with the red nose of Versatile Clown to tell the two rooms apart." type="button" aria-haspopup="dialog" aria-label="Joker Mania" aria-describedby="intro-23">
+  <img loading="lazy" decoding="async" src="assets/machines/joker-mania.webp" width="600" height="600" alt="Joker Mania" lang="en">
+  <span><svg class="ic plus" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></span></button><p id="intro-23" class="mc-summary">A masked jester grins beneath a purple cap tipped with two golden bells.</p></li></ul>
+ <button type="button" hidden class="mc-toggle" aria-expanded="false" aria-controls="mc-tiles"><span data-more="See all 23" data-less="Show fewer">See all 23</span><svg class="ic chev" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+ <dialog id="mc-focus" aria-labelledby="mc-title"><button class="close" type="button" aria-label="Close"><svg class="ic x" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+ <div class="mc-layout"><div class="mc-art"></div>
+ <div class="mc-story"><div aria-live="polite" aria-atomic="true"><div class="mc-count" dir="ltr"></div>
+ <h3 id="mc-title" lang="en" dir="ltr"></h3><p class="mc-description"></p></div>
+ <p class="mc-hint">Find this cover in the app and watch the live tray before you choose a room.</p>
+ <div class="mc-nav"><button type="button" data-skip="-1" aria-label="Previous"><svg class="ic arrow" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button type="button" data-skip="1" aria-label="Next"><svg class="ic arrow" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+ <a href="#download" class="cta" data-install><svg class="ic download" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Download</a></div></div></div></dialog></div></div><div id="club-quiz" data-panel="quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden></div><div id="club-nearby" data-panel="nearby" role="tabpanel" aria-labelledby="tab-nearby" hidden></div></div></section><section id="pets"><div class="wrap pet-stage two"><div class="cast" aria-live="polite"><figure class="pet" ><div class="sprite"><img src="assets/pet0.webp" width="920" height="1878" loading="eager" alt="Mecha Rex"></div><figcaption>Mecha Rex · Attack</figcaption></figure><figure class="pet" hidden><div class="sprite"><img src="assets/pet1.webp" width="920" height="1878" loading="eager" alt="Volt Kong"></div><figcaption>Volt Kong · Defense</figcaption></figure><figure class="pet" hidden><div class="sprite"><img src="assets/pet2.webp" width="920" height="1878" loading="eager" alt="Volt Cat"></div><figcaption>Volt Cat · Speed</figcaption></figure></div><div class="text"><p class="overline">Meet your teammate</p><h2>Choose your Champion Pet.</h2><div class="choose"><button data-pet="0" aria-pressed="true"><span class="thumb t0"><img src="assets/pet0.webp" width="920" height="1878" loading="eager" alt=""></span><b>Mecha Rex</b></button><button data-pet="1" aria-pressed="false"><span class="thumb t1"><img src="assets/pet0.webp" width="920" height="1878" loading="eager" alt=""></span><b>Volt Kong</b></button><button data-pet="2" aria-pressed="false"><span class="thumb t2"><img src="assets/pet0.webp" width="920" height="1878" loading="eager" alt=""></span><b>Volt Cat</b></button></div><div class="pet-bios" aria-live="polite" aria-atomic="true"><div class="pet-story" >
+   <div class="pet-meta"><span>From · Sky Tower workshop</span><strong lang="en" dir="ltr">Armor Blast</strong></div>
+   <p>Curious and fearless, Rex built those goggles to spot the very first wobble in a tower.</p><p>Love being the first to try a new machine? Rex will be right beside you.</p></div><div class="pet-story" hidden>
+   <div class="pet-meta"><span>From · Thunder Ridge gym</span><strong lang="en" dir="ltr">Volt Punch</strong></div>
+   <p>Kong looks fierce in lightning gloves, but always stays late to help the newest teammate practice.</p><p>If you like a steady routine and small wins each day, meet your training partner.</p></div><div class="pet-story" hidden>
+   <div class="pet-meta"><span>From · Neon Harbor rooftops</span><strong lang="en" dir="ltr">Flash Flurry</strong></div>
+   <p>Mischievous and quick, Cat races the harbor lights home. That yellow scarf is usually all you see.</p><p>If you notice tiny changes and love timing a move, you two will get along.</p></div></div><div class="pet-care">Pick one partner in the app, then feed, train and style them. A new look doesn’t change who’s on your team.</div><small>Shown on Android. Features vary by version and region.</small></div></div></section><section class="section wrap" id="guides"><p class="overline">Arcade guide</p><h2>Read the machine.</h2><div class="cards"><a data-page class="guide" href="how-it-works.html"><div class="cover"><img width="1600" height="900" src="assets/floor.jpg" loading="lazy" alt=""></div>
+ <h3>How does a live coin pusher work?</h3><p>Follow one tap from your phone to the moving shelf.</p><b>Read guide <svg class="ic arrow" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></b></a><a data-page class="guide" href="real-vs-virtual.html"><div class="cover"><img width="1600" height="900" src="assets/dream.jpg" loading="lazy" alt=""></div>
+ <h3>Real or virtual?</h3><p>Which parts of the arcade happen inside your phone?</p><b>Read guide <svg class="ic arrow" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></b></a><a data-page class="guide" href="coin-tower-guide.html"><div class="cover"><img width="1600" height="900" src="assets/brink.jpg" loading="lazy" alt=""></div>
+ <h3>Why does a coin tower lean?</h3><p>Look at the base before looking at the top.</p><b>Read guide <svg class="ic arrow" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></b></a></div></section><section class="wrap section" id="faq"><div><p class="overline">Player questions</p><h2>Good to know.</h2><a class="more" href="#support">Support<svg class="ic arrow" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div><div><details><summary>Do I control a real machine?<svg class="ic plus" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>Yes. Pick a live room and tap to operate the physical coin pusher. Video may lag slightly behind your tap.</p></details><details><summary>What are GP?<svg class="ic plus" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>GP are virtual game points. Each machine shows a fixed GP cost per action. Gameplay can change your in-game balance. In-app purchases are optional.</p></details><details><summary>Can I win money or physical prizes?<svg class="ic plus" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>No. ClawChampion is for entertainment. There is no real-money betting, cash-out or exchange of GP for cash or physical prizes. Outcomes are not guaranteed.</p></details><details><summary>Can I change my Champion Pet?<svg class="ic plus" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>In the current version, you can preview all three before choosing. Once confirmed, your pet stays with your account. You can change its look, but you can’t switch to a different pet.</p></details><details><summary>How can I get help?<svg class="ic plus" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>If a room stops responding, pause play. Send the room name, time, time zone and device model to our support team. Do not send passwords or payment details.</p></details></div></section></main>
+<section id="download"><div class="wrap"><h2>Ready to push?</h2><p>Choose your store. Availability varies by region and device.</p><div class="badges" dir="ltr"><a href="https://apps.apple.com/us/app/clawchampion-coin-pusher/id6463124814" class="ios dl" data-store="apple" data-position="bottom" aria-label="ClawChampion · App Store" rel="noopener" target="_blank"><img src="assets/apple.svg" width="120" height="40" alt="App Store"></a>
+ <a href="https://play.google.com/store/apps/details?id=com.clawchampion.cc" class="google dl" data-store="google" data-position="bottom" aria-label="ClawChampion · Google Play" rel="noopener" target="_blank"><img src="assets/play.png" width="680" height="200" alt="Google Play"></a></div><div class="promise"><svg class="ic shield" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 3.8 5v6.1Q4 18 12 22q8-4 8.2-10.9V5Z"/><path d="m8 12 2.5 2.5L16 9"/></svg>Entertainment only. No real-money gambling. No cash or physical prizes. Optional in-app purchases.</div></div></section>
+ <footer id="support"><div class="wrap"><div class="footgrid"><div><a class="logo" data-page href="index.html" aria-label="ClawChampion" dir="ltr"><img src="assets/brand.webp" width="45" height="45" alt=""><span>Claw<b>Champion</b></span></a><p>We bring the sights, sounds and suspense of a real arcade to your phone.</p></div><div><h3>Support</h3><a href="mailto:customerservice@clawchampion.com">customerservice@clawchampion.com</a><a href="https://wa.me/8615140565877" target="_blank" rel="noopener">WhatsApp</a><button hidden id="chat">Chatbase</button></div>
+ <div><h3>Community</h3><a href="https://discord.gg/TbnewwnT8A" target="_blank" rel="noopener">Discord</a><a href="https://www.youtube.com/@ClawChampionOfficial" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/clawchampionapp/" target="_blank" rel="noopener">Instagram</a></div>
+ <div><h3>Privacy & terms</h3><a href="privacy.html">Privacy policy · EN</a><a href="terms.html">Terms of use · EN</a><a href="app-privacy.html">App · Privacy policy</a><a href="del.html">Delete account</a></div></div>
+ <div class="company" id="operator">
+ <h3><svg class="ic shield" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 3.8 5v6.1Q4 18 12 22q8-4 8.2-10.9V5Z"/><path d="m8 12 2.5 2.5L16 9"/></svg>ClawChampion · Hong Kong operator</h3>
+ <div dir="ltr" lang="en" class="org-text">
+ <strong>This website is operated by Hong Kong Catcher Technology Co., Limited</strong>
+ <div>Registered Entity: HONG KONG CATCHER TECHNOLOGY CO., LIMITED (Hong Kong BR No. 75425924) · UNIT 1002, 10/F., PERFECT COMMERCIAL BUILDING, 20 AUSTIN AVENUE, TSIM SHA TSUI, KOWLOON, HONG KONG</div>
+ <div>App Store seller: Hong Kong Catcher Technology Co., Limited</div>
+ <div>Customer service email: <a href="mailto:customerservice@clawchampion.com">customerservice@clawchampion.com</a></div>
+ <div class="copyright">© 2026 Hong Kong Catcher Technology Co., Limited. All rights reserved.</div>
+ </div></div></div></footer>
+ <dialog id="stores" aria-label="Download"><button class="close" aria-label="Close"><svg class="ic x" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button><img src="assets/brand.webp" alt="" width="74" height="74"><h2>ClawChampion</h2><p>Choose your store. Availability varies by region and device.</p><div class="badges" dir="ltr"><a href="https://apps.apple.com/us/app/clawchampion-coin-pusher/id6463124814" class="ios dl" data-store="apple" data-position="dialog" aria-label="ClawChampion · App Store" rel="noopener" target="_blank"><img src="assets/apple.svg" width="120" height="40" alt="App Store"></a>
+ <a href="https://play.google.com/store/apps/details?id=com.clawchampion.cc" class="google dl" data-store="google" data-position="dialog" aria-label="ClawChampion · Google Play" rel="noopener" target="_blank"><img src="assets/play.png" width="680" height="200" alt="Google Play"></a></div><small>Entertainment only. No real-money gambling. No cash or physical prizes. Optional in-app purchases.</small></dialog>
+ <div class="dock" hidden><div class="badges" dir="ltr"><a href="https://apps.apple.com/us/app/clawchampion-coin-pusher/id6463124814" class="ios dl" data-store="apple" data-position="sticky" aria-label="ClawChampion · App Store" rel="noopener" target="_blank"><img src="assets/apple.svg" width="120" height="40" alt="App Store"></a>
+ <a href="https://play.google.com/store/apps/details?id=com.clawchampion.cc" class="google dl" data-store="google" data-position="sticky" aria-label="ClawChampion · Google Play" rel="noopener" target="_blank"><img src="assets/play.png" width="680" height="200" alt="Google Play"></a></div></div>
+ <!-- Chatbase embed (ONLY ONE copy) -->
   <script>
-    // Mobile menu
-    const burger = document.getElementById('burger');
-    const mobileMenu = document.getElementById('mobileMenu');
-    burger?.addEventListener('click', () => {
-      const open = mobileMenu.style.display === 'block';
-      mobileMenu.style.display = open ? 'none' : 'block';
-      burger.textContent = open ? '☰' : '✕';
-    });
-
-    // Footer year
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    </script>
-  <!-- Chatbase embed (ONLY ONE copy) -->
-  <script>
-  (function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="3r8Hg4XBUHdbyAxfg2u59";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
-  </script>
-<script>
-document.addEventListener("DOMContentLoaded", function(){
-
-  var supportFab = document.getElementById("supportFab");
-  var supportPanel = document.getElementById("supportPanel");
-  var supportClose = document.getElementById("supportClose");
-  var openChatbase = document.getElementById("openChatbase");
-
-  if (supportFab && supportPanel) {
-    supportFab.addEventListener("click", function(){
-      supportPanel.classList.toggle("open");
-    });
-  }
-
-  if (supportClose && supportPanel) {
-    supportClose.addEventListener("click", function(){
-      supportPanel.classList.remove("open");
-    });
-  }
-
-  if (openChatbase && supportPanel) {
-    openChatbase.addEventListener("click", function(e){
-      e.preventDefault();
-      supportPanel.classList.remove("open");
-
-      setTimeout(function(){
-        try{
-          if(window.chatbase){
-            window.chatbase("open");
-            window.chatbase("show");
-          }
-        }catch(e){}
-      }, 150);
-    });
-  }
-
-});
-</script>
-</body>
-</html>
+  (function(){if (!['clawchampion.com','www.clawchampion.com'].includes(location.hostname)) return;if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="3r8Hg4XBUHdbyAxfg2u59";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+  </script><script src="organic-entry.js"></script><script src="brand.js"></script><script>window.clubText={"quiz": {"title": "Arcade quiz", "hint": "Finish all six questions to earn a keepsake medal.", "yes": "Correct!", "answer": "The answer", "next": "Next", "claim": "Get medal", "medal": "Arcade Explorer", "score": "Correct answers", "note": "Souvenir only. No GP, cash or physical prizes.", "again": "Play again", "save": "Save card", "share": "Share", "copy": "Copy link", "copied": "Link copied", "manual": "Select and copy the link below.", "questions": [{"q": "Who does the pushing in a coin pusher?", "options": ["The camera", "The moving shelf", "The speaker"], "a": 1, "why": "The shelf travels back and forth. On its way forward it nudges the pile."}, {"q": "What holds coins back as the top shelf retreats?", "options": ["A fixed edge", "A puff of air", "The lights"], "a": 0, "why": "The edge stays still as the shelf slides away. Some coins can fall to the lower level."}, {"q": "A coin moves three rows away. How?", "options": ["Sound waves", "A hidden string", "Coins push each other"], "a": 2, "why": "A small push can travel through several touching coins."}, {"q": "A tower starts leaning. Where would you look for a gap first?", "options": ["At the very top", "Under the base", "By the coin slot"], "a": 1, "why": "A shift in the bottom row can change what supports the whole stack."}, {"q": "Same tower, two photos. Why might it look more tilted in one?", "options": ["Louder music", "Brighter buttons", "A different camera angle"], "a": 2, "why": "A new viewpoint can make the same lean look steeper."}, {"q": "The tower wobbles! What will the next coin do?", "options": ["Hard to tell", "Definitely topple it", "Definitely steady it"], "a": 0, "why": "A wobble shows movement. Tiny changes in support make the next drop unpredictable."}]}, "nearby": {"title": "Find an arcade", "kind": "What to look for", "all": "All arcades", "coins": "Coin pushers", "area": "City or area (optional)", "near": "Leave blank for nearby", "open": "Search Google Maps", "help": "Google Maps receives your search. Check with the arcade before you go to confirm which machines are available.", "error": "Enter only a city or area, or leave this blank.", "q": ["video game arcades", "arcades with coin pushers"]}}</script><script src="machines.js"></script><script src="quiz.js"></script><script src="nearby.js"></script><script src="arcade.js"></script>
+</body></html>

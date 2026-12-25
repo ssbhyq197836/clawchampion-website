@@ -1,0 +1,88 @@
+.art:before,.art:after{z-index:1}
+#hero-motion{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:fill;opacity:0;transition:opacity .27s}
+#hero-motion.running{opacity:1}
+.motion-toggle{display:grid;place-items:center;position:absolute;right:3%;bottom:7.5%;width:37px;height:37px;border-radius:50%;color:white;background:#11062399;border:1px solid #fff7;z-index:2}
+.motion-toggle:hover{color:var(--gold)}
+.motion-toggle:not(.off) .ic,.motion-toggle.off svg:first-child{display:none}
+.motion-toggle .ic{width:16px}
+.hero-links{display:flex;align-items:center;gap:26px;flex-wrap:wrap;row-gap:12px;margin-top:clamp(22px,2vw,34px)}
+.hero-links .watch{margin:0}
+.browse-machines{display:inline-flex;gap:6px;align-items:center;font-size:15px;font-weight:800;color:var(--gold);border-inline-start:1px solid #fff4;padding-inline-start:24px;line-height:1.2}
+.browse-machines:hover svg{translate:4px}
+.browse-machines svg{width:17px}
+#film .voicebar{display:flex;align-items:center;justify-content:center;gap:13px;padding:13px 53px;background:#180f2a;font-weight:800}
+#film .voice-options{display:flex;gap:3px;border:1px solid #ffffff2d;padding:3px;background:#0f0a1d;border-radius:13px}
+#film .voice-options button{font-size:14px;color:#d7cce9;border-radius:9px;padding:6px 19px;font-weight:700}
+#film .voice-options button[aria-pressed="true"]{background:linear-gradient(#ffe27a,#ffc132);color:#281530}
+#film .close{top:12px}
+#film video{max-height:calc(92dvh - 128px);min-height:min(25vw,150px)}
+#film .dramatic{padding:12px 20px;line-height:1.45;color:#ded2ef}
+#arcade{padding-top:clamp(42px,4vw,62px);border-top:1px solid var(--line);scroll-margin-top:0}
+.arc-inner{position:relative}
+.arc-inner>span{position:absolute;top:-12px;pointer-events:none}
+.arc-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-bottom:28px}
+.arc-tabs{display:flex;align-items:stretch;gap:6px;max-width:100%;padding:6px;background:#201733;border-radius:20px;border:1px solid #ffffff20}
+.arc-tabs button{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:9px;line-height:1.25;padding:14px clamp(12px,1.5vw,26px);border-radius:14px;color:#e0d5ef;font-size:clamp(14px,1.1vw,17px);font-weight:800;text-wrap:balance}
+.arc-tabs button svg{width:22px;height:22px;flex:none}
+.arc-tabs button:hover{background:#ffffff12}
+.arc-tabs [aria-selected=true],.arc-tabs [aria-selected=true]:hover{background:linear-gradient(#ffe47d,#ffbf28);color:#231338;box-shadow:inset 0 -2px #dc8818}
+#club-quiz .cq-bottom,#club-quiz .cq-question,#club-quiz .cq-body,.arc-inner [data-panel]{scroll-margin-block:12px 105px}
+@media(min-width:1131px){.front nav a:first-child,.reading nav a:first-child{display:none}.front nav{gap:min(1.8vw,31px)}}
+@media(max-width:970px){.hero-links{gap:13px}.browse-machines{font-size:14px;padding-inline-start:12px}.arc-top{gap:18px}.arc-tabs button{font-size:14px}}
+@media(max-width:760px){
+ #hero-motion{width:166%;left:-63.5%}
+ .motion-toggle{top:12px;right:12px;width:33px;height:33px}
+ .hero-links{justify-content:center;margin-top:17px;gap:14px}
+ .watch time{display:none}
+ #arcade{padding-top:28px}
+ .arc-top{display:block;margin-bottom:16px}
+ .arc-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:20px;padding:4px;border-radius:17px}
+ .arc-tabs button{flex-direction:column;gap:5px;padding:10px 2px;font-size:clamp(12px,3.35vw,15px);overflow-wrap:anywhere;border-radius:13px}
+ .arc-tabs button svg{height:20px;width:20px}
+ #film .voicebar{justify-content:center;padding:10px 43px 10px 10px}
+ #film .voicebar>span{display:none}
+ #film .voice-options button{font-size:13px;padding:7px 11px}
+ #film .dramatic{font-size:12px}
+ #film .close{top:10px}
+}
+@media(max-height:500px){#film{width:min(94vw,135vh)}#film .voicebar{padding-block:6px}#film .voice-options button{padding-block:3px}#film video{max-height:calc(99dvh - 105px)}#film .dramatic{padding-block:5px;font-size:11px}#film .close{width:33px;height:33px;top:6px}}
+@media(prefers-reduced-motion:reduce){#hero-motion{transition:none}}
+
+#film .voice-options small{font:inherit;color:inherit;opacity:.89;font-size:.85em;margin-inline-start:4px}
+#film .voice-options button{white-space:nowrap}
+#film video::cue{background:#0d0622cf;color:white}
+.pet-stage .choose{margin:23px 0}
+.pet-stage .text{min-width:0}
+.pet-meta{font-weight:800;display:flex;align-items:center;gap:8px 15px;flex-wrap:wrap;color:#ffe293;font-size:15px}
+.pet-meta strong{font-size:13px;font-weight:750;line-height:1.2;color:#99f7ff;background:#15ead512;padding:5px 11px;border-radius:9px;border:1px solid #3cefef42}
+.pet-bios{display:grid}
+.pet-story{grid-area:1/1;align-self:start}
+.pet-story[hidden]{display:block!important;visibility:hidden}
+.pet-story>p{line-height:1.64;font-size:17px;margin:10px 0;color:#f5f1ff}
+.pet-story>p:last-child{color:#ffeabe}
+.pet-care{font-size:14px;line-height:1.6;color:#cec2e6;margin:12px 0 6px;border-top:1px solid var(--line);padding-top:13px}
+#pets .pet-stage small{display:block;font-size:13px;text-align:start}
+@media(max-width:760px){
+ #pets .pet-stage{gap:21px}
+ .pet-stage .text h2{margin-top:-7px}
+ .pet-stage .choose{margin:7px 0 0;grid-row:4}
+ .pet-stage .cast .pet{width:min(78%,310px)}
+ .pet-bios{grid-row:5}
+ .pet-story>p{font-size:16px;margin:8px 0 0}
+ .pet-care{margin:0}
+ .pet-meta{font-size:14px;gap:7px 10px}
+ #pets .pet-stage small{margin-top:-12px}
+ #film .voice-options small{display:block;margin-inline-start:0}
+ #film .voice-options button{line-height:1.37;padding:5px 15px}
+ #film .voicebar{padding:8px 40px}
+}
+@media(max-height:500px){#film video{max-height:calc(99dvh - 129px);min-height:0}}
+@media(max-width:360px){#film .voice-options button{padding-inline:10px}.hero-links{column-gap:9px}.hero-links a{font-size:13px}}
+
+@media(max-width:760px){
+ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+ #pets .pet-stage .pet{width:min(69%,290px)}
+ .pet-bios,.pet-care,.mc-toggle{scroll-margin-bottom:12px}
+ #film .voice-options button{padding-inline:11px}
+}
+@media(max-width:360px){#film .voice-options button{font-size:12px;padding-inline:6px}}
