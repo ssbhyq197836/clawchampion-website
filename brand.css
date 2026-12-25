@@ -337,3 +337,22 @@ video::cue{font:600 85% sans-serif;color:white;background-color:#130824da}
 .org-text .copyright{color:#aea7c8;margin-top:18px}
 .org-text a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.company{font-size:12px}.company strong{font-size:14px}.org-text>div{margin:10px 0}}
+
+/* Leave support available on demand. Keep unsolicited greetings off the pet controls. */
+#chatbase-message-bubbles{display:none!important}
+@media(max-width:760px){
+  #chatbase-bubble-button{bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
+  @supports selector(body:has(.dock)){
+    body:has(#chatbase-bubble-button) .dock:not([hidden]){
+      display:grid;align-items:center;min-height:calc(65px + env(safe-area-inset-bottom,0px));padding-left:58px;
+    }
+    body:has(#chatbase-bubble-button) .dock .badges{
+      font-size:min(11.3vw,calc((100vw - 100px)/6.4),47px);gap:min(2.5vw,12px);
+    }
+    body:has(.dock[hidden]) #chatbase-bubble-button{bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
+    body:has(.dock:not([hidden])) #chatbase-bubble-button{
+      left:9px!important;bottom:calc(9px + env(safe-area-inset-bottom,0px))!important;
+      scale:.86;transform-origin:left bottom!important;
+    }
+  }
+}
