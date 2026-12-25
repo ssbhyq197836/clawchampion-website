@@ -104,7 +104,7 @@
     const seconds = Number.isFinite(v.duration) && v.duration > 0 ? v.duration : 0;
     seek.value = seconds ? String(Math.round(1000*v.currentTime/seconds)) : '0';
     seek.style.setProperty('--elapsed',Number(seek.value)/10+'%');
-    time.textContent = clock(Math.floor(v.currentTime)) + ' / ' + clock(Math.ceil(seconds));
+    time.textContent = clock(Math.floor(v.currentTime)) + ' / ' + clock(Math.round(seconds));
     seek.setAttribute('aria-valuetext',time.textContent);
   }
   function toggle() {
