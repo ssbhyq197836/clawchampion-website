@@ -1,4 +1,4 @@
-/* ClawChampion · single-page quiz. Answers exist only in this closure. */
+/* ClawChampion · single-page quiz. Only correctness and scores are counted. */
 (() => {
   'use strict';
   const url = 'https://www.clawchampion.com/#quiz';
@@ -99,6 +99,8 @@
           if(locked||idx!==current)return;
           locked=true;
           const correct=k===q.a;
+          if(idx===0)window.ccSignals?.emit('quiz_start');
+          window.ccSignals?.emit('quiz_answer','q'+(idx+1),correct?'right':'wrong');
           if(correct)points++;
           bar.value=idx+1;
           buttons.forEach((b,i)=>{
@@ -126,6 +128,7 @@
       if(!first)move(head,body);
     }
     function finish() {
+      window.ccSignals?.emit('quiz_finish','s'+points);
       const token=++generation, count=points+' / '+total;
       paint(true);
       const result=el('h3','result',t.score);result.tabIndex=-1;
@@ -149,13 +152,16 @@
       image.src=media;
       const save=button(t.save,'primary',()=>{
         const a=document.createElement('a');a.download=fileName+(ticket?'.png':'.svg');a.href=ticket||media;a.rel='noopener';body.append(a);a.click();a.remove();
+        window.ccSignals?.emit('badge_download',ticket?'png':'svg');
       },'save');
       const copy=async()=>{
         try {
           await navigator.clipboard.writeText(url);
+          window.ccSignals?.emit('share','quiz','copy');
           if(token===generation){message.textContent=t.copied;fallback.replaceChildren();}
         } catch {
           if(token!==generation)return;
+          window.ccSignals?.emit('share','quiz','fallback');
           message.textContent=t.manual;fallback.replaceChildren(plain);move(plain);plain.select();
         }
       };
@@ -168,16 +174,26 @@
             if(navigator.canShare({...data,files}))data.files=files;
           }
           await navigator.share(data);
+          window.ccSignals?.emit('share','quiz','native');
         }catch(e){
-          if(e.name==='AbortError'||token!==generation)return;
+          if(e.name==='AbortError'){window.ccSignals?.emit('share','quiz','cancel');return;}
+          if(token!==generation)return;
           if(data.files){
-            try{delete data.files;await navigator.share(data);return;}
-            catch(retry){if(retry.name==='AbortError'||token!==generation)return;}
+            try{
+              delete data.files;
+              await navigator.share(data);
+              window.ccSignals?.emit('share','quiz','native');
+              return;
+            }catch(retry){
+              if(retry.name==='AbortError'){window.ccSignals?.emit('share','quiz','cancel');return;}
+              if(token!==generation)return;
+            }
           }
           await copy();
         }
       },navigator.share?'share':'copy');
       const again=button(t.again,'again-btn',()=>{
+        window.ccSignals?.emit('quiz_replay');
         ++generation;if(ticket)URL.revokeObjectURL(ticket);
         current=0;points=0;paint(false);question();
       },'again');

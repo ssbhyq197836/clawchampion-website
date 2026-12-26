@@ -1,4 +1,4 @@
-/* Only an explicit press opens Google Maps. No embed, location API, storage or tracking. */
+/* Only an explicit press opens Google Maps. Count the category, never the city or URL. */
 (() => {
   'use strict';
   function mount() {
@@ -77,6 +77,7 @@
       url.searchParams.set('api', '1');
       url.searchParams.set('query', [t.q[selected], place].filter(Boolean).join(' '));
       window.open(url.href, '_blank', 'noopener,noreferrer');
+      window.ccSignals?.emit('map_open',selected?'pusher':'arcade');
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, {once:true});

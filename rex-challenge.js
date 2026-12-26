@@ -56,12 +56,15 @@
   }
   function reveal(error=false){
     if(state!=='watch')return;
+    if(error)window.ccSignals?.fail(movie);
+    window.ccSignals?.stop(movie);
     clearTimeout(timer);
     state='answer';watched=true;failed=error;
     if(error){movie.pause();movie.hidden=true;still.hidden=false}
     draw();
   }
   function replay(half){
+    window.ccSignals?.round(movie,i);
     const id=++serial;
     clearTimeout(timer);
     state='watch';slow=half;failed=false;
@@ -86,6 +89,8 @@
   }
   function choose(answer){
     if(state!=='pick')return;
+    if(i===0)window.ccSignals?.emit('rex_start');
+    window.ccSignals?.emit('rex_answer','rex'+(i+1),answer===correct[i]?'right':'wrong');
     picks.push(answer);
     replay(false);
   }
@@ -99,8 +104,10 @@
     if(state!=='answer')return;
     if(i<2){++i;start();return}
     movie.pause();state='done';draw();focusQuestion();
+    window.ccSignals?.emit('rex_finish','s'+points());
   };
   function manualCopy(){
+    window.ccSignals?.emit('share','rex','fallback');
     $('copy').value=shareText()+' '+url;
     show('copy');
     $('copy').focus();$('copy').select();
@@ -111,14 +118,20 @@
     const id=serial;
     try{
       await navigator.clipboard.writeText(shareText()+' '+url);
+      window.ccSignals?.emit('share','rex','copy');
       if(id===serial)set('copyBtn',social[2]+' ✓');
     }catch{if(id===serial)manualCopy()}
   };
   $('share').onclick=async()=>{
     if(state!=='done')return;
     const id=serial;
-    try{ await navigator.share({text:shareText(),url}); }
-    catch(err){if(err.name!=='AbortError'&&id===serial)manualCopy()}
+    try{
+      await navigator.share({text:shareText(),url});
+      window.ccSignals?.emit('share','rex','native');
+    }catch(err){
+      if(err.name==='AbortError')window.ccSignals?.emit('share','rex','cancel');
+      else if(id===serial)manualCopy();
+    }
   };
   document.addEventListener('click',event=>{if(!menu.contains(event.target))menu.open=false});
   document.addEventListener('keydown',event=>{

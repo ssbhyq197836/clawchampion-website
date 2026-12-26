@@ -59,6 +59,7 @@
   }
   function choose(next) {
     if (failed) return;
+    window.ccSignals?.emit('arctic_mode',next);
     ++request;
     film.pause();
     select(next);
@@ -78,6 +79,7 @@
     }
   }
   function fallback() {
+    window.ccSignals?.fail(film);
     failed = true;
     ++request;
     film.controls = true;

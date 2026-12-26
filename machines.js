@@ -13,6 +13,7 @@
   const { clips, labels } = config ? JSON.parse(config.textContent) : { clips:{}, labels:[] };
   const [playText, coverText, filmText, errorText, loadingText, watchCopy] = labels;
   const films = new Map();
+  const machineNames = new Map();
   const failed = new Set();
   let current = 0, active = null, timer, touch, suppressClick = 0;
   host.classList.add('mc-ready');
@@ -31,6 +32,7 @@
   // The manifest is embedded by build.py. No probes, hidden players or MP4 requests on load.
   buttons.forEach(button => {
     const slug = button.querySelector('img').getAttribute('src').match(/\/([a-z0-9-]+)\.webp$/)?.[1];
+    machineNames.set(button,slug);
     if (!Object.prototype.hasOwnProperty.call(clips, slug)) return;
     const [width,height,seconds,ver] = clips[slug];
     const flag = document.createElement('span');
@@ -175,6 +177,7 @@
     const old = active;
     active = null;
     if (old) {
+      window.ccSignals?.stop(old);
       old.pause();
       old.removeAttribute('src');
       old.load();
@@ -216,6 +219,7 @@
     description.textContent = lines[0];
     machineHint(button,lines[1]);
     const vid = document.createElement('video');
+    window.ccSignals?.machine(vid,clip.slug);
     active = vid;
     vid.muted = vid.defaultMuted = true;
     vid.loop = vid.playsInline = vid.autoplay = true;
@@ -262,6 +266,7 @@
     fit();
     function fallback() {
       if (active !== vid || !dlg.open) return;
+      window.ccSignals?.fail(vid);
       stop();
       failed.add(button);
       films.delete(button);
@@ -302,12 +307,14 @@
     });
   }
   function show(n) {
+    const switching=dlg.open;
     stop();
     current = (n + buttons.length) % buttons.length;
     const button = buttons[current];
     count.textContent = String(current + 1).padStart(2,'0')+' / '+buttons.length;
     title.textContent = button.getAttribute('aria-label');
     if (!dlg.open) dlg.showModal();
+    window.ccSignals?.open(machineNames.get(button),switching);
     if (films.has(button)) watch();
     else artwork();
     layout.scrollTop = 0;
