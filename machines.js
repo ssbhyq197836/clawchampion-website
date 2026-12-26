@@ -182,11 +182,22 @@
     }
     dlg.classList.remove('mc-film');
   };
+  // Keep the current language and any approved inbound campaign on the guide link.
+  function machineHint(button, text) {
+    hint.textContent = text;
+    const entry = document.getElementById('arctic-entry');
+    if (!entry || !button.querySelector('img[src$="/arctic-kingdom.webp"]')) return;
+    const link = document.createElement('a');
+    link.className = 'mc-replay';
+    link.href = entry.href;
+    link.append(entry.querySelector('.replay-action').cloneNode(true));
+    hint.append(document.createElement('br'),link);
+  }
   function artwork() {
     const button = buttons[current];
     // Only the original cover is described by the authored V3 artwork notes.
     description.textContent = button.nextElementSibling.textContent;
-    hint.textContent = button.dataset.insight;
+    machineHint(button,button.dataset.insight);
     const img = button.querySelector('img').cloneNode();
     img.loading = 'eager';
     img.alt = '';
@@ -203,7 +214,7 @@
     const prompts = watchCopy?.prompts || [];
     const lines = watchCopy?.bySlug?.[clip.slug] || (prompts.length ? prompts[current % prompts.length] : [filmText || '', '']);
     description.textContent = lines[0];
-    hint.textContent = lines[1];
+    machineHint(button,lines[1]);
     const vid = document.createElement('video');
     active = vid;
     vid.muted = vid.defaultMuted = true;

@@ -86,3 +86,23 @@
  #film .voice-options button{padding-inline:11px}
 }
 @media(max-width:360px){#film .voice-options button{font-size:12px;padding-inline:6px}}
+
+/* Playable replays. Only stills on home, footage loads on the linked pages. */
+#replays{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin-top:clamp(24px,3.5vw,46px);scroll-margin-top:24px}
+.replay-card{--ink:#281253;--pop:#ffda63;position:relative;isolation:isolate;display:flex;flex-direction:column;overflow:hidden;border:1px solid #bba3ff4d;border-radius:24px;background:radial-gradient(ellipse at -10% -40%,#7132b1,transparent 73%),var(--ink);box-shadow:0 10px 24px #0002;padding:clamp(21px,2vw,31px);padding-inline-end:39%;min-height:210px;transition:border-color .16s}
+#arctic-entry{--ink:#0d234d;--pop:#75f4ff;background:radial-gradient(ellipse at -10% -45%,#155983,transparent 75%),var(--ink)}
+.replay-card .replay-shot{width:44%;height:100%;position:absolute;inset-inline-end:0;inset-block-start:0;z-index:-1;object-fit:cover;object-position:52% 33%;mask-image:linear-gradient(to right,transparent,#000 38%);-webkit-mask-image:linear-gradient(to right,transparent,#000 38%)}
+#arctic-entry .replay-shot{object-position:50% 29%}
+[dir=rtl] .replay-card .replay-shot{mask-image:linear-gradient(to left,transparent,#000 38%);-webkit-mask-image:linear-gradient(to left,transparent,#000 38%)}
+.replay-card h3{font:italic 900 clamp(25px,2.3vw,36px)/1.1 var(--display);text-wrap:balance;overflow-wrap:anywhere;letter-spacing:-.018em}
+.replay-card p{font-size:clamp(14px,1.1vw,16px);line-height:1.5;margin:10px 0 20px;color:#f3efff;overflow-wrap:anywhere;text-wrap:pretty}
+.replay-card .replay-action{font-size:clamp(14px,1.1vw,16px);line-height:1.35;font-weight:850;color:var(--pop);display:inline-flex;align-items:center;gap:8px;margin-top:auto;overflow-wrap:anywhere}
+.replay-card svg{flex-shrink:0}
+.replay-card .replay-rex{position:absolute;width:clamp(68px,7.4vw,105px);inset-inline-end:4%;bottom:7%;border-radius:50%;outline:2px solid #ffc73e;box-shadow:0 3px 15px #13033390}
+.replay-card:hover,.replay-card:focus-visible{border-color:var(--pop)}
+.replay-card:is(:hover,:focus-visible) .replay-action,.mc-replay:hover{text-decoration:underline;text-underline-offset:4px}
+.mc-replay{display:inline-flex;align-items:center;min-height:38px;padding:3px 2px;gap:5px;color:#82f7ff;font-weight:800}
+[dir=rtl] .replay-card svg,[dir=rtl] .mc-replay svg{transform:scaleX(-1)}
+.replay-card:lang(zh) h3,.replay-card:lang(ja) h3,.replay-card:lang(ko) h3,.replay-card:lang(ar) h3,.replay-card:lang(th) h3{font-style:normal;line-height:1.32;letter-spacing:0}
+@media(max-width:900px){#replays{grid-template-columns:minmax(0,1fr)}.replay-card{min-height:174px}.replay-card .replay-rex{width:80px}}
+@media(max-width:560px){.replay-card{border-radius:18px;padding:18px;padding-inline-end:38%;min-height:160px}.replay-card h3{font-size:clamp(21px,5vw,25px)}.replay-card p{font-size:13.5px;margin:8px 0 14px}.replay-card .replay-rex{width:62px}.replay-card .replay-shot{width:40%;object-position:52% 30%}}
