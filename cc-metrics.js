@@ -16,7 +16,7 @@
   for (const l of locales) {
     paths.set(l==='en'?'index':l,'home');
     for (const [name,key] of Object.entries({'how-it-works':'how','coin-tower-guide':'tower',
-      'real-vs-virtual':'real','rex-challenge':'rex','arctic-kingdom':'arctic'}))
+      'real-vs-virtual':'real','rex-challenge':'rex','arctic-kingdom':'arctic','coin-pusher-library':'guidehub','coin-pusher-mechanics':'mechanics','coin-pusher-tips':'aiming','coin-pushers-around-the-world':'worldterms','arcade-tokens-and-tickets':'venues','coin-pusher-history':'history','coin-pusher-machines':'models','coin-pusher-replays':'replays','online-coin-pusher-help':'online'}))
       paths.set(name+(l==='en'?'':'-'+l),key);
   }
   const keyFor=path=>paths.get(path.replace(/^\//,'').replace(/\.html$|\/$/,'')||'index');
@@ -41,7 +41,7 @@
   }
   const source=channel();
   const names=list('page_view engaged scroll_depth section_view club_select language internal_link external_link faq_open store_prompt store_click store_first store_after machine_open video_play video_3s video_half video_90 video_error audio_select pet_select quiz_start quiz_answer quiz_finish quiz_replay badge_download share map_open rex_start rex_answer rex_finish arctic_mode load_time');
-  const items=list('- home how real tower rex arctic mobile desktop tablet 10s 30s 60s 50 90 features arcade pets guides faq download support machines quiz nearby board replay clue tips discord youtube instagram facebook whatsapp mail chat apple google trailer guide zh kong cat png svg pusher full freeze slow fast medium slowest video machine pet map');
+  const items=list('- home how real tower rex arctic guidehub mechanics aiming worldterms venues history models replays online mobile desktop tablet 10s 30s 60s 50 90 features arcade pets guides faq download support machines quiz nearby board replay clue tips discord youtube instagram facebook whatsapp mail chat apple google trailer guide zh kong cat png svg pusher full freeze slow fast medium slowest video machine pet map');
   const slots=list('- hero bottom sticky dialog header inline machine open switch auto manual right wrong native copy cancel fallback apple google');
   const permitted=()=>['yes','unset'].includes(window.ccChoice);
   // One last-hop bucket for website referrals without a campaign. Keep all
@@ -58,6 +58,7 @@
     }
   }
   setReferrals();
+  for(let i=1;i<=220;i++) items.add('g'+String(i).padStart(3,'0'));
   const validItem=x=>typeof x==='string' && (items.has(x) || locales.has(x) || /^(?:m(?:0[1-9]|1[0-9]|2[0-3])|rex[123]|q(?:[1-9]|1[012])|s[0-6])$/.test(x));
   let queue=[],timer,started=false,counted=false,clicked=false,last='-',age=0,since=null;
   const seen=new Set();
@@ -115,11 +116,16 @@
   }
   function record(event,item='-',slot='-') {
     if (!started || !permitted() || !names.has(event) || !validItem(item) || !slots.has(slot)) return;
+    const libraryPage='guidehub mechanics aiming worldterms venues history models replays online'.split(' ').includes(page);
+    const guideNumber=/^g[0-9]{3}$/.test(item);
+    if (guideNumber && (!libraryPage || !(event==='faq_open' && slot==='inline' || event==='store_after' && (slot==='apple' || slot==='google')))) return;
+    if (libraryPage && event==='faq_open' && !guideNumber) return;
     queue.push({page,lang,source,event,item,slot});
     if (queue.length>=16) flush();
     else if (!timer) timer=setTimeout(flush,700);
     if (event==='machine_open') last=item;
     if (event==='video_play') last=/^m\d\d$/.test(item)?item:/^rex[123]$/.test(item)?'rex':item==='arctic'?'arctic':'video';
+    if (event==='faq_open' && /^g\d{3}$/.test(item)) last=item;
     if (event==='pet_select') last='pet';
     if (event==='map_open') last='map';
     if (event==='quiz_answer' || event==='quiz_finish') last='quiz';
@@ -194,6 +200,10 @@
   }
   document.addEventListener('toggle',e=>{
     if (!e.target.open || !e.target.matches?.('details:not(#languages)')) return;
+    if (e.target.dataset?.guideId) {
+      record('faq_open',e.target.dataset.guideId,'inline');return;
+    }
+    if (e.target.closest?.('.lib')) return;
     const i=[...document.querySelectorAll('details:not(#languages)')].indexOf(e.target);
     if (i>=0 && i<12) record('faq_open','q'+(i+1));
   },true);
