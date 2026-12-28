@@ -116,6 +116,7 @@
   });
   track(document.querySelector('video#trailer'),'trailer');
   track(document.querySelector('.study video'),'guide');
+  track(document.querySelector('#hf-viewer video, #tour-viewer video'),'guide');
   track(document.querySelector('video#film'),'arctic');
   window.ccSignals=Object.freeze({
     emit,fail,

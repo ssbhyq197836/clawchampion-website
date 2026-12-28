@@ -15,7 +15,7 @@
   const paths=new Map();
   for (const l of locales) {
     paths.set(l==='en'?'index':l,'home');
-    for (const [name,key] of Object.entries({'how-it-works':'how','coin-tower-guide':'tower',
+    for (const [name,key] of Object.entries({'how-it-works':'how','inside-the-arcade':'inside','coin-tower-guide':'tower',
       'real-vs-virtual':'real','rex-challenge':'rex','arctic-kingdom':'arctic','coin-pusher-library':'guidehub','coin-pusher-mechanics':'mechanics','coin-pusher-tips':'aiming','coin-pushers-around-the-world':'worldterms','arcade-tokens-and-tickets':'venues','coin-pusher-history':'history','coin-pusher-machines':'models','coin-pusher-replays':'replays','online-coin-pusher-help':'online'}))
       paths.set(name+(l==='en'?'':'-'+l),key);
   }
@@ -41,7 +41,7 @@
   }
   const source=channel();
   const names=list('page_view engaged scroll_depth section_view club_select language internal_link external_link faq_open store_prompt store_click store_first store_after machine_open video_play video_3s video_half video_90 video_error audio_select pet_select quiz_start quiz_answer quiz_finish quiz_replay badge_download share map_open rex_start rex_answer rex_finish arctic_mode load_time');
-  const items=list('- home how real tower rex arctic guidehub mechanics aiming worldterms venues history models replays online mobile desktop tablet 10s 30s 60s 50 90 features arcade pets guides faq download support machines quiz nearby board replay clue tips discord youtube instagram facebook whatsapp mail chat apple google trailer guide zh kong cat png svg pusher full freeze slow fast medium slowest video machine pet map');
+  const items=list('- home how real inside tower rex arctic guidehub mechanics aiming worldterms venues history models replays online mobile desktop tablet 10s 30s 60s 50 90 features arcade pets guides faq download support machines quiz nearby board replay clue tips discord youtube instagram facebook whatsapp mail chat apple google trailer guide zh kong cat png svg pusher full freeze slow fast medium slowest video machine pet map');
   const slots=list('- hero bottom sticky dialog header inline machine open switch auto manual right wrong native copy cancel fallback apple google');
   const permitted=()=>['yes','unset'].includes(window.ccChoice);
   // One last-hop bucket for website referrals without a campaign. Keep all
@@ -86,7 +86,7 @@
       [...params.keys()].every(k=>['cc_via','utm_campaign','utm_medium','utm_source'].includes(k)));
     // The legacy GTM click tags use the current URL. Never load them with
     // unknown query strings or arbitrary user-supplied fragments.
-    const safeHash=!location.hash || /^#(home|features|arcade|quiz|machines|nearby|guides|pets|faq|support|download|app|clue|replay|replays|top|board|demo|cc-settings)$/.test(location.hash);
+    const safeHash=!location.hash || /^#(home|features|arcade|quiz|machines|nearby|guides|pets|faq|support|download|app|clue|replay|replays|top|board|demo|visit|details|camera-check|cc-settings)$/.test(location.hash);
     const allowed=window.ccChoice==='yes' && safeQuery && safeHash;
     window['ga-disable-'+ga]=!allowed;
     if (!allowed) {
