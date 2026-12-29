@@ -1,0 +1,72 @@
+/* Rex Explains uses the arcade's existing replay. No autoplay or video on the home page. */
+.rx-invite,.rx-desk{isolation:isolate;position:relative;border:1px solid #9168b48c;overflow:hidden;background:radial-gradient(65% 135% at 7% 0%,#442176,transparent 75%),linear-gradient(115deg,#231941,#151027);border-radius:24px}
+.rx-invite{display:flex;gap:clamp(16px,2vw,32px);align-items:center;padding:clamp(20px,2.5vw,42px);margin:26px 0 0;min-height:155px}
+.rx-invite:before{content:"";position:absolute;z-index:-1;inset:0 0 0 auto;width:42%;background:linear-gradient(90deg,#1c1532,transparent 89%),url(assets/study.jpg) center 68%/cover;opacity:.62;mask-image:linear-gradient(90deg,transparent,black 75%)}
+.rx-invite img,.rx-desk .rx-name img{border-radius:50%;width:clamp(76px,8.4vw,118px);aspect-ratio:1;flex:none;margin:0;box-shadow:0 7px 24px #07001d72}
+.rx-invite:hover{border-color:var(--gold)}
+.rx-invite span{display:grid;gap:8px;max-width:70%}
+.rx-invite small,.rx-name small{font-weight:850;font-size:13px;letter-spacing:.095em;line-height:1.3;color:#ffe28d;text-transform:uppercase}
+.rx-invite strong{font:italic 900 clamp(24px,2.45vw,39px)/1.13 var(--display);text-wrap:balance}
+.rx-invite:lang(zh) strong{font-style:normal;line-height:1.3}
+.rx-invite b,.rx-links a{font-size:15px;font-weight:850;color:var(--gold);line-height:1.4}
+.rx-invite:hover b,.rx-links a:hover{color:#fff}
+.rx-desk{margin-bottom:clamp(38px,5vw,78px);padding:clamp(24px,4vw,62px);display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:24px 6%;align-items:center;scroll-margin-top:16px}
+.rx-name{display:flex;align-items:center;gap:17px}
+.rx-desk .rx-name img{width:clamp(70px,7.5vw,94px)}
+.rx-name span{display:grid;gap:7px}
+.rx-name strong{font-weight:800;font-size:clamp(16px,1.6vw,23px);line-height:1.25;text-wrap:balance}
+.rx-desk h2{font-size:clamp(36px,3.45vw,61px);line-height:1.03;margin:24px 0 16px}
+.rx-desk .rx-quote{font-size:clamp(17px,1.52vw,23px);line-height:1.45;color:#ffe094;font-weight:750;margin-bottom:12px}
+.rx-player{grid-column:2;grid-row:1/3;align-self:center}
+.rx-player video{aspect-ratio:720 / 816;object-fit:contain;width:100%;max-height:min(57vh,500px);border-radius:16px;display:block;background:#090617;box-shadow:0 12px 38px #0b041d60}
+.rx-tools,.rx-stops{display:flex;gap:8px;align-items:stretch}
+.rx-tools{margin-top:14px}
+.rx-desk button{flex:1;font-size:14px;font-weight:800;padding:9px 6px;border-radius:12px;min-height:46px;border:1px solid #ae8cdd69;background:#34254e;line-height:1.35;overflow-wrap:anywhere}
+.rx-desk button:focus-visible{outline-offset:2px}
+.rx-desk button:hover,.rx-desk button[aria-pressed=true]{border-color:var(--gold);background:#58348b}
+.rx-tools button:first-child{color:#1e0c2d;background:var(--gold);border-color:var(--gold)}
+.rx-tools button:first-child:hover{background:#ffe595}
+.rx-desk .rx-step-label{margin:16px 0 9px;font-weight:800;font-size:14px;color:#e4dcfa;line-height:1.3}
+.rx-stops button{font-size:13px;background:#190f2e}
+.rx-stops b{display:block;font-size:15px;font-weight:850;color:#ffd765;font-variant-numeric:tabular-nums}
+.rx-desk .rx-note{font-size:15px;line-height:1.5;margin:11px 0 0;color:#fff}
+.rx-desk h3{font-size:clamp(21px,1.8vw,26px);line-height:1.34;text-wrap:balance}
+.rx-answer{align-self:start}
+.rx-answer p{margin-top:10px}
+.rx-desk .rx-answer p,.rx-desk .rx-question{font-size:clamp(16px,1.2vw,18px);color:#dcd5ef}
+.rx-links{display:flex;flex-wrap:wrap;gap:4px 19px;margin-top:16px}
+.rx-links a{display:inline-flex;align-items:center;gap:8px;min-height:40px}
+.rx-links a:after{content:'→'}
+.rx-desk .rx-error{font-size:16px;margin-top:10px}
+.rx-error a{text-decoration:underline;color:#ffd765}
+@media(max-width:920px){
+ .rx-desk{grid-template-columns:1fr 1fr;gap:18px 4%}
+ .rx-answer{grid-column:1 / -1}
+ .rx-player{grid-row:1}
+ .rx-desk h2{font-size:32px}
+ .rx-desk button{font-size:13px}
+}
+@media(max-width:700px){
+ .rx-invite{align-items:center;gap:14px;margin-top:18px;padding:18px 15px;border-radius:18px}
+ .rx-invite img{width:clamp(58px,17vw,88px)}
+ .rx-invite:before{opacity:.2;width:45%}
+ .rx-invite span{flex:1;max-width:unset;gap:6px}
+ .rx-invite strong{font-size:clamp(19px,4.8vw,25px)}
+ .rx-invite small{font-size:11px}
+ .rx-invite b{font-size:14px}
+ .rx-desk{display:block;padding:21px clamp(13px,4.6vw,31px);border-radius:20px}
+ .rx-desk h2{margin:16px 0 10px;font-size:clamp(26px,7.2vw,35px)}
+ .rx-name{gap:12px}
+ .rx-name small{font-size:12px}
+ .rx-desk .rx-name img{width:60px}
+ .rx-player{max-width:445px;margin:18px auto}
+ .rx-player video{max-height:min(53svh,460px)}
+ .rx-tools,.rx-stops{gap:6px}
+ .rx-desk .rx-quote{font-size:16px;margin-bottom:8px}
+ .rx-desk .rx-question{line-height:1.48}
+ .rx-answer{border-top:1px solid var(--line);margin-top:20px;padding-top:20px}
+ .rx-desk .rx-note{min-height:3em}
+}
+/* Only while the replay controls can overlap the mobile download dock. */
+body.rx-watching .dock{display:none}
+.rx-player button{scroll-margin-block:90px}
