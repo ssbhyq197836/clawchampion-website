@@ -69,3 +69,22 @@ article.section:has(.hf-tour){padding-top:clamp(32px,4.8vw,72px)}
 body:has(#hf-viewer[open]){overflow:hidden}
 @media(max-height:560px){#hf-viewer{width:min(91vw,360px)}#hf-viewer video,#hf-viewer img{max-height:75svh}}
 @media(max-width:360px){.navrow .logo span{font-size:18px}.navrow .actions{gap:6px}}
+
+/* The tour grants the store badges their own layout, outside article photo rules. */
+.hf-download{width:100%;min-width:0;border-top:1px solid var(--line);padding-top:13px;margin-top:1px;text-align:center;container-type:inline-size}
+.hf-download strong{display:block;font-size:14px;line-height:1.4;margin-bottom:9px}
+.hf-download .badges{font-size:min(9.8vw,39px);justify-content:center;gap:10px;margin:0}
+.hf-download .badges img{margin:0;border-radius:0}
+.hf-download .ios{width:3em;height:1em}
+.hf-download .ios img{width:100%;height:100%}
+.hf-download .google img{width:126.7%;height:133%;max-width:none}
+.hf-download a{display:flex;align-items:center;position:relative}
+.hf-download a:after{content:"";position:absolute;inset:-6px 0}
+.hf-download a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:7px}
+@media(min-width:721px) and (max-width:920px){
+  .hf-actions:has(.hf-download){padding:16px}
+  .hf-download .badges{font-size:32px}
+}
+@supports (width:1cqw){.hf-download .badges{font-size:min(39px,14cqw,9.8vw)}}
+.hf-chapter strong{white-space:nowrap;flex-shrink:0}
+.hf-chapter span{min-width:0}

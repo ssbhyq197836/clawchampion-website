@@ -49,13 +49,43 @@
     target.hidden=!body.childElementCount;
     return body.childElementCount;
   }
+  // A few recurring intents on the directory. Require topical clues together.
+  // Keep code lookups, exact aliases and literal hits. Do not transmit the query.
+  const directory=!!one('.lib-hub');
+  function relatedQuestions(text){
+    const q=text.replace(/[.,!?;:，。！？、：；]/g,' ').replace(/\s+/g,' ').trim();
+    const has=rx=>rx.test(q);
+    const ids=(...codes)=>new Set(codes.map(n=>'g'+String(n).padStart(3,'0')));
+    const pusher=has(/\b(?:coin|penny|2p) pushers?\b|\bpousse pieces?\b|推[幣币銀银]仔?[機机]/);
+    const live=has(/\b(?:live|stream|streaming|direct)\b|直播|即時|实时/);
+    const cam=has(/\b(?:cameras?|lens|lenses|webcams?)\b|[鏡镜][頭头]|[攝摄][像影][頭头機机]/);
+    if(has(/\bbrighton\b/) && (pusher||has(/\bpenny (?:falls|machines?)\b/)))return ids(52);
+    if(has(/\b(?:2p|two pence)\b/) && has(/\b(?:mean\w*|stand for|two players|pence)\b/) &&
+        (pusher||has(/\b(?:arcade|seaside|pier|pusher)\b/)))return ids(51);
+    if((pusher||has(/\barcade\b|機廳|机厅/)) && cam && has(/\b(?:behind|mounted|positioned|tour|inside|located)\b|裝|装|在哪|位置/))return ids(227,228);
+    if(has(/推板|推盤|推盘/) && has(/縮回|缩回|退|來回|来回/) && has(/投[幣币]|落[幣币]|按|撳|掟/))return ids(233);
+    if((live||has(/現場|实况/)) && has(/銀仔聲|银仔声|[幣币][聲声]|[聲声]音|\b(?:sound|noise|audio|clinks?)\b/) &&
+        (pusher||has(/銀仔|银仔|[幣币]|\b(?:coins?|tokens?)\b/)))return ids(226);
+    if((pusher || (has(/\b(?:coins?|tokens?|jetons?)\b/) && has(/\b(?:gestes?|chute|drop\w*|tap\w*|stream|video|bouton|screen|image)\b/))) &&
+        has(/\b(?:decalage|retard|latence|delay\w*|lag\w*)\b|延遲|延迟|慢半拍/))return ids(192,233);
+    if(pusher && has(/\b(?:froze|frozen|freezes?|stuck|still pile)\b|卡住|唔郁|不動|不动|定格|\b(?:fige|bloque)e?\b/))return ids(193,194);
+    if(pusher && has(/\b(?:simulation|simulated|fake|virtual|pre ?recorded|replays?|recordings?|videos?)\b|模[擬拟]|電腦|电脑|重播|錄影|录影/) &&
+        (live||has(/\b(?:real|actual)\b|真機|真机|[網网]上/)))return ids(183,224,206);
+    if(pusher &&
+        has(/\b(?:phones?|smartphones?|mobile|telephones?|portable|appli|app|remote\w*)\b|手機|手机|遙控|遥控/) &&
+        has(/\b(?:control\w*|commande\w*|tap\w*|drop\w*|button|jouer|piloter)\b|按|撳|投|[操遙遥]控/))return ids(182,183);
+    if(/^(?:live|real|online) (?:arcade )?coin pushers?(?: games?| app)?(?: online)?$/.test(q))
+      return ids(182,183,206);
+    if(/^(?:推銀仔?機|推银仔?机|推銀仔|推银仔)$/.test(q))return ids(182,183,226);
+  }
   function search(){
     const text=clean(box.value), terms=text.split(' ').filter(Boolean), active=!!text;
     const number=text.match(/^(?:#g?|g)?([0-9]{1,3})$/);
     const selected=number ? new Set(['g'+number[1].padStart(3,'0')]) : aliases.get(text);
+    const related=directory && active && !selected ? relatedQuestions(text) : null;
     let n=0;
     for(const entry of entries) {
-      const found=selected ? selected.has(entry.id) : compare(entry.text,terms);
+      const found=selected ? selected.has(entry.id) : related?.has(entry.id) || compare(entry.text,terms);
       if(found)n++;
       entry.el.hidden=!found||(!active && entry.pos>=4);
     }

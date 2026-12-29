@@ -50,10 +50,17 @@
     all('[data-pet]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
   }));
   const dock=one('.dock'),hero=one('.hero'),end=one('#download');
+  const inlineBadges=one('.hf-download .badges');
+  const header=inlineBadges && one('header');
   const links=all('nav a');
   const targets=links.map(a=>document.getElementById(a.hash.slice(1)));
   function refresh(){
-    dock.hidden=(hero && hero.getBoundingClientRect().bottom>85)||end.getBoundingClientRect().top<innerHeight-8;
+    // A short screen can open above the badges. Keep a dock until the badges enter view.
+    const box=inlineBadges && inlineBadges.getBoundingClientRect();
+    const badgesInView=box && box.bottom>(header?.getBoundingClientRect().bottom || 0) && box.top<innerHeight;
+    const hideDock=!!((hero && hero.getBoundingClientRect().bottom>85) ||
+      badgesInView || end.getBoundingClientRect().top<innerHeight-8);
+    if(dock.hidden!==hideDock) dock.hidden=hideDock;
     if(!hero) return;
     let active=0;
     targets.forEach((el,i)=>{if(el&&el.getBoundingClientRect().top<=150)active=i});
@@ -62,6 +69,14 @@
   let scheduled=false;
   function onMove(){if(!scheduled){scheduled=true;requestAnimationFrame(()=>{refresh();scheduled=false})}}
   ['scroll','resize','pageshow','load'].forEach(name=>window.addEventListener(name,onMove,{passive:true}));
+  if(inlineBadges){
+    document.fonts?.ready.then(onMove);
+    if('ResizeObserver' in window){
+      const layout=new ResizeObserver(onMove);
+      layout.observe(inlineBadges);
+      layout.observe(document.body);
+    }
+  }
   refresh();
   const chat=one('#chat');
   if (hero && ['www.clawchampion.com','clawchampion.com'].includes(location.hostname) && window.chatbase){
