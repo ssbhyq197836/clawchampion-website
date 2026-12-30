@@ -58,7 +58,7 @@
     }
   }
   setReferrals();
-  for(let i=1;i<=247;i++) items.add('g'+String(i).padStart(3,'0'));
+  for(let i=1;i<=259;i++) items.add('g'+String(i).padStart(3,'0'));
   const validItem=x=>typeof x==='string' && (items.has(x) || locales.has(x) || /^(?:m(?:0[1-9]|1[0-9]|2[0-3])|rex[123]|q(?:[1-9]|1[012])|s[0-6])$/.test(x));
   let queue=[],timer,started=false,counted=false,clicked=false,last='-',age=0,since=null;
   const seen=new Set();
