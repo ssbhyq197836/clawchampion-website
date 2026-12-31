@@ -62,25 +62,59 @@
         hint.textContent = hints[language];
       }
 
-      // The only referral is a static label, independent of the visitor or desktop session.
-      // Mirror cc-choice.js. On a privacy signal or unavailable storage use the bare link.
-      try {
-        const blocked = navigator.globalPrivacyControl === true ||
-          [navigator.doNotTrack, window.doNotTrack, navigator.msDoNotTrack].some(v => /^(1|yes)$/i.test(v)) ||
-          localStorage.getItem('cc_analytics_choice_v1') === 'no';
-        if (!blocked && !location.search && !navigator.webdriver && location.protocol === 'https:' &&
-            ['www.clawchampion.com','clawchampion.com'].includes(location.hostname)) {
-          const play = new URL(google.href);
-          const tags = new URLSearchParams({utm_source:'clawchampion.com', utm_medium:'referral', utm_campaign:'cc_web_qr'});
-          play.searchParams.set('referrer', tags.toString());
-          tags.forEach((v,k) => play.searchParams.set(k,v));
-          google.href = play.href;
+      // Anonymous single-event delivery. No full URLs, per-device keys, cookies or retries.
+      function qrAllowed() {
+        try {
+          return ['https://www.clawchampion.com','https://clawchampion.com'].includes(location.origin) &&
+            window.self === window.top && !navigator.webdriver &&
+            !/bot\b|crawl|spider|headless|lighthouse|preview|facebookexternalhit/i.test(navigator.userAgent) &&
+            navigator.globalPrivacyControl !== true &&
+            ![navigator.doNotTrack,window.doNotTrack,navigator.msDoNotTrack].some(v => /^(1|yes)$/i.test(v)) &&
+            window.ccChoice !== 'no' && localStorage.getItem('cc_analytics_choice_v1') !== 'no';
+        } catch { return false; }
+      }
+      function qrCount(row) {
+        if (!qrAllowed() || document.visibilityState !== 'visible' || document.prerendering) return;
+        try {
+          fetch('https://clawchampion-web-stats.shishengbao666.workers.dev/v1/e',{
+            method:'POST', body:JSON.stringify({v:1,events:[row]}), mode:'cors', credentials:'omit',
+            referrerPolicy:'origin', cache:'no-store', redirect:'error', keepalive:true,
+            headers:{'Content-Type':'text/plain;charset=UTF-8'}
+          }).catch(()=>{});
+        } catch { /* Store navigation always works independently. */ }
+      }
+      // Accept only the two printed codes. Query text never selects the destination.
+      const entry = location.search === '' ? 'home' : location.search === '?src=how' ? 'how' : null;
+      const eligible = entry && !location.hash && location.pathname === '/get';
+      const manual = android === ios || /Windows Phone/i.test(ua);
+      if (window.top !== window.self || /bot\b|crawler|spider|preview|facebookexternalhit/i.test(ua)) return;
+      let started = false;
+      function begin() {
+        if (started || document.prerendering || document.visibilityState === 'hidden') return;
+        started = true;
+        if (eligible && qrAllowed()) {
+          try {
+            // The existing, fixed Play referral is shared. It contains no cross-device ID.
+            const play = new URL(google.href);
+            const tags = new URLSearchParams({utm_source:'clawchampion.com',utm_medium:'referral',utm_campaign:'cc_web_qr'});
+            play.searchParams.set('referrer',tags.toString());
+            tags.forEach((v,k)=>play.searchParams.set(k,v));
+            google.href = play.href;
+          } catch { /* Fall back to the original store link. */ }
+          try {
+            const nav = performance.getEntriesByType?.('navigation')?.[0];
+            if (!nav || nav.type === 'navigate') {
+              qrCount({page:'get',lang:'en',source:'qr',event:'qr_landing',item:entry,
+                slot:manual ? 'manual' : android ? 'google' : 'apple'});
+            }
+          } catch { /* Never delay the user for telemetry. */ }
         }
-      } catch { /* Restrictive webviews can still use either store. */ }
-
-      // A QR reader may hide the platform, or block external navigation. Keep both choices.
-      if (android === ios || window.top !== window.self || /Windows Phone|bot\b|crawler|spider|preview|facebookexternalhit/i.test(ua)) return;
-      location.replace(android ? google.href : apple.href);
+        if (!manual) location.replace(android ? google.href : apple.href);
+      }
+      if (document.prerendering || document.visibilityState === 'hidden') {
+        document.addEventListener('visibilitychange',begin);
+        document.addEventListener('prerenderingchange',begin);
+      } else begin();
     })();
   </script>
 </body>

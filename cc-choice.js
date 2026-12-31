@@ -67,7 +67,7 @@
   panel.id = 'cc-options';
   const text = document.createElement('p');
   const link = document.createElement('a');
-  link.href = 'privacy.html#choices';
+  link.href = '/privacy#choices';
   link.textContent = lang === 'en' ? policy : policy + ' (EN)';
   text.append((blocked ? stop : copy) + ' ', link);
   panel.append(text);

@@ -1,0 +1,23 @@
+/* English tour only. Keep the existing store buttons at every screen size. */
+#how-qr {display:none}
+@media (min-width:1024px) and (min-height:480px), (min-width:1024px) and (pointer:fine) {
+  #stores:has(#how-qr:not([hidden])) {padding-block:28px;max-height:92vh;max-height:92dvh;overflow-y:auto}
+  #stores:has(#how-qr:not([hidden]))>img {display:none}
+  #how-qr:not([hidden]) {display:grid;justify-items:center;gap:12px;margin:20px 0 0;font-size:16px;font-weight:800;line-height:1.4;color:#ffda61}
+  #how-qr figcaption {all:unset;display:block}
+  #how-qr img {width:222px;aspect-ratio:1;border-radius:16px;image-rendering:pixelated}
+  #stores:has(#how-qr:not([hidden])) .badges, #stores:has(#how-qr:not([hidden])) small {margin-top:18px}
+  @media (max-height:720px) {
+    #how-qr img {width:185px}
+  }
+  @media (max-height:615px) {
+    #stores[open]:has(#how-qr:not([hidden])) {
+      width:min(735px,92vw);height:305px;display:grid;grid-template-columns:185px minmax(0,1fr);align-items:center;
+      gap:12px 28px;padding:34px 38px 28px;
+    }
+    #stores:has(#how-qr:not([hidden])) h2 {font-size:38px}
+    #stores:has(#how-qr:not([hidden])) .badges {font-size:50px;margin-top:0}
+    #stores:has(#how-qr:not([hidden])) :is(p,small) {margin:0}
+    #how-qr:not([hidden]) {grid-area:1 / 1 / 5 / 2;margin:0}
+  }
+}
