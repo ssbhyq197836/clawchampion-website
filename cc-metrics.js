@@ -59,6 +59,8 @@
   }
   setReferrals();
   for(let i=1;i<=259;i++) items.add('g'+String(i).padStart(3,'0'));
+  const towerFilms=new Set(['tower_rise','tower_fall']);
+  const filmEvents=list('video_play video_3s video_half video_90 video_error');
   const validItem=x=>typeof x==='string' && (items.has(x) || locales.has(x) || /^(?:m(?:0[1-9]|1[0-9]|2[0-3])|rex[123]|q(?:[1-9]|1[012])|s[0-6])$/.test(x));
   let queue=[],timer,started=false,counted=false,clicked=false,last='-',age=0,since=null;
   const seen=new Set();
@@ -115,7 +117,10 @@
     document.head.append(g);
   }
   function record(event,item='-',slot='-') {
-    if (!started || !permitted() || !names.has(event) || !validItem(item) || !slots.has(slot)) return;
+    if (!started || !permitted() || !names.has(event) || !slots.has(slot)) return;
+    if (towerFilms.has(item)) {
+      if (page!=='inside' || slot!=='manual' || !filmEvents.has(event)) return;
+    } else if (!validItem(item)) return;
     const libraryPage='guidehub mechanics aiming worldterms venues history models replays online'.split(' ').includes(page);
     const guideNumber=/^g[0-9]{3}$/.test(item);
     if (guideNumber && (!libraryPage || !(event==='faq_open' && slot==='inline' || event==='store_after' && (slot==='apple' || slot==='google')))) return;
