@@ -20,7 +20,8 @@
       paths.set(name+(l==='en'?'':'-'+l),key);
   }
   const keyFor=path=>paths.get(path.replace(/^\//,'').replace(/\.html$|\/$/,'')||'index');
-  const page=keyFor(location.pathname);
+  const page=lang==='en' && /^\/arcade-break(?:\.html|\/)?$/.test(location.pathname)
+    ? 'break' : keyFor(location.pathname);
   if (!page || !locales.has(lang)) return;
   const campaigns=list('cc26dec_fb_page_w1 cc26dec_yt_profile_w1 cc26dec_ig_bio_w1 cc26dec_fb_person_w1 cc26dec_yt_person_w1 cc26dec_ig_person_w1 cc26dec_ig_person_story_w1 cc26dec_fb_test_clip01 cc26dec_yt_test_guide01');
   // Only use campaign codes already validated by organic-entry.js.
@@ -116,11 +117,37 @@
     g.src='https://www.googletagmanager.com/gtm.js?id=GTM-NJ35GM2Z';
     document.head.append(g);
   }
+  // Keep the stream kit's event vocabulary local to its English page.
+  const breakGifs=['yes','no-way','still-standing','almost-there','leveling-up'];
+  function breakOK(event,item,slot) {
+    if (typeof item!=='string') return false;
+    if (filmEvents.has(event)) return item==='break_film' && slot==='manual';
+    if (event==='file_click') return slot==='manual' && /^(?:break_(?:mp4|obs)|gif0[1-5]_(?:240|480))$/.test(item);
+    if (event==='gif_preview') return slot==='manual' && /^gif0[1-5]$/.test(item);
+    switch (event) {
+      case 'page_view': return ['desktop','tablet','mobile'].includes(item) && ['open','switch','-'].includes(slot);
+      case 'engaged': return ['10s','30s','60s'].includes(item) && slot==='-';
+      case 'scroll_depth': return ['50','90'].includes(item) && slot==='-';
+      case 'load_time': return ['fast','medium','slow','slowest'].includes(item) && slot==='-';
+      case 'store_prompt': return item==='-' && slot==='header';
+      case 'store_click':
+      case 'store_first': return ['apple','google'].includes(item) && ['sticky','dialog','bottom'].includes(slot);
+      case 'store_after': return item==='video' && ['apple','google'].includes(slot);
+      case 'internal_link': return ['rex','inside','how','guidehub','home'].includes(item) && slot==='-';
+      case 'external_link': return ['discord','youtube','instagram','whatsapp','mail','chat'].includes(item) && slot==='-';
+      default: return false;
+    }
+  }
   function record(event,item='-',slot='-') {
-    if (!started || !permitted() || !names.has(event) || !slots.has(slot)) return;
-    if (towerFilms.has(item)) {
-      if (page!=='inside' || slot!=='manual' || !filmEvents.has(event)) return;
-    } else if (!validItem(item)) return;
+    if (!started || !permitted()) return;
+    if (page==='break') {
+      if (!breakOK(event,item,slot)) return;
+    } else {
+      if (!names.has(event) || !slots.has(slot)) return;
+      if (towerFilms.has(item)) {
+        if (page!=='inside' || slot!=='manual' || !filmEvents.has(event)) return;
+      } else if (!validItem(item)) return;
+    }
     const libraryPage='guidehub mechanics aiming worldterms venues history models replays online'.split(' ').includes(page);
     const guideNumber=/^g[0-9]{3}$/.test(item);
     if (guideNumber && (!libraryPage || !(event==='faq_open' && slot==='inline' || event==='store_after' && (slot==='apple' || slot==='google')))) return;
@@ -217,6 +244,27 @@
     const el=e.target.closest?.('a,button');
     if (!el) return;
     const data=el.dataset;
+    if (page==='break') {
+      const key=data.gifSave || data.gifPreview;
+      const n=breakGifs.indexOf(key)+1;
+      if (n && data.gifPreview && el.matches('button[aria-pressed="false"]:enabled') && e.type==='click') {
+        record('gif_preview','gif0'+n,'manual');
+        return;
+      }
+      if (el.matches('a[download]') && el.origin===location.origin) {
+        const path=el.pathname;
+        if (data.breakDownload==='mp4' && path==='/assets/arcade-break/arcade-break.mp4') {
+          record('file_click','break_mp4','manual');
+        } else if (data.breakDownload==='obs' && path==='/assets/arcade-break/rex-obs.zip') {
+          record('file_click','break_obs','manual');
+        } else if (n && data.gifSave && ['240','480'].includes(data.size) &&
+                   path==='/assets/arcade-break/'+data.size+'/0'+n+'-'+key+'.gif') {
+          record('file_click','gif0'+n+'_'+data.size,'manual');
+        }
+        flush();
+        return;
+      }
+    }
     if (data.store) {
       if (!['hero','bottom','sticky','dialog'].includes(data.position) ||
           !['apple','google'].includes(data.store) ||

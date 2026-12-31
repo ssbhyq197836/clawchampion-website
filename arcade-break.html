@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rex’s Arcade Break | Coin pusher quiz for OBS &amp; GIFs • ClawChampion</title>
+<meta name="description" content="Give your viewers 45 seconds at the arcade. Preview three silent coin pusher challenges, download the OBS kit and pick a Mecha Rex reaction GIF.">
+<meta name="theme-color" content="#100c21">
+<meta name="author" content="Hong Kong Catcher Technology Co., Limited">
+<link rel="canonical" href="https://www.clawchampion.com/arcade-break">
+<link rel="icon" href="favicon.jpg" type="image/jpeg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ClawChampion">
+<meta property="og:title" content="Rex’s Arcade Break • Three real coin pusher puzzles">
+<meta property="og:description" content="Put a silent 45-second arcade quiz on your stream. Grab the OBS kit or save a reaction GIF.">
+<meta property="og:url" content="https://www.clawchampion.com/arcade-break">
+<meta property="og:image" content="https://www.clawchampion.com/assets/arcade-break/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="brand.css?v=fcec7ea8a241">
+<link rel="stylesheet" href="arcade-break.css?v=d795f719636d">
+</head>
+<body id="home" class="ab">
+<header><div class="wrap navrow"><a class="logo" data-page href="/" aria-label="ClawChampion" dir="ltr"><img src="assets/brand.webp" width="45" height="45" alt=""><span>Claw<b>Champion</b></span></a>
+ <nav id="nav"><a data-page href="/">Home</a><a data-page href="/inside-the-arcade">Inside the arcade</a><a data-page href="/rex-challenge">Beat Rex</a><a class="active" href="#break">Stream break</a><a href="#reactions">GIFs</a></nav>
+ <div class="actions"><details id="languages"><summary aria-label="More on ClawChampion">Explore <svg class="ic chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="options"><a href="/how-it-works" data-page>Real machines</a><a href="/coin-pusher-library" data-page>Arcade guide</a><a href="#setup">OBS setup</a><a href="#use">Usage notes</a></div></details>
+ <a href="#download" class="cta" data-install><svg class="ic download" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Get the app</a>
+ <button class="menu-btn" aria-controls="nav" aria-label="Menu" aria-expanded="false"><svg class="ic menu" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg><svg class="ic x" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div></div></header><main>
+<section class="ab-intro" id="break" aria-labelledby="break-title">
+ <div class="wrap ab-spread">
+  <div class="ab-lead">
+   <p class="ab-kicker">For streamers</p>
+   <h1 id="break-title">Rex’s <span>Arcade Break</span></h1>
+   <p class="ab-sub">Step away for a moment. Your viewers get three coin pusher puzzles filmed at our arcade.</p>
+  </div>
+  <figure class="ab-media">
+   <div class="ab-screen">
+    <video id="break-film" muted playsinline controls preload="none" width="1920" height="1080" poster="assets/arcade-break/poster.jpg" src="assets/arcade-break/arcade-break.mp4" aria-label="Rex’s Arcade Break. Three silent challenges about a hidden stack, a rising tower and the direction of a fall." aria-describedby="break-format"></video>
+    <button id="break-play" aria-controls="break-film" type="button" hidden><span>Play preview for 45 seconds</span></button>
+   </div>
+   <figcaption id="break-format"><span>3 rounds</span><span>45 seconds</span><span>Silent</span><span>16:9</span></figcaption>
+  </figure>
+  <div class="ab-get">
+    <div class="ab-buttons"><a href="assets/arcade-break/rex-obs.zip" class="cta" id="break-obs" download data-break-download="obs">Download OBS kit <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a><a href="assets/arcade-break/arcade-break.mp4" download id="break-mp4" data-break-download="mp4">MP4 only ↓</a></div>
+    <p>ZIP includes the video, an offline browser source and setup notes.</p>
+  </div>
+ </div>
+ <div class="wrap ab-details">
+   <details id="setup"><summary>How to use it in OBS</summary><div class="ab-steps">
+    <p><b>Media source</b> Unzip the kit or save the MP4. In OBS, add a Media Source, choose the local MP4 and turn on Loop. Enable restart when the source becomes active to open on round one.</p>
+    <p><b>Browser source</b> Add a Browser Source, choose Local file and select the HTML file from the kit. Use 1920 × 1080 at 30 fps. Enable refresh when the scene becomes active.</p>
+    <p><b>Before you go live</b> Switch away and back. Check the edges, run through all three answers and confirm that your own audio stays clear. The quiz uses prerecorded footage and reads no chat messages.</p>
+   </div></details>
+   <details id="use"><summary>Footage &amp; usage</summary><p id="break-usage">ClawChampion grants you permission to play the complete, unmodified 45-second break in your own livestreams and their replays. Keep the timing notes and credits visible. You can save and share the five GIFs in chats. Do not resell the files or imply sponsorship. The footage includes slow motion and time-lapse.</p></details>
+ </div>
+</section>
+<section class="wrap ab-reactions" id="reactions" aria-labelledby="reaction-title">
+ <div class="ab-row"><div><p class="ab-kicker">Reaction GIFs</p><h2 id="reaction-title">Say it <span>with Rex.</span></h2><p>Tap a picture to play it. Tap again to stop.</p></div>
+ <div id="gif-sizes" role="group" aria-label="GIF download resolution" hidden><button type="button" data-gif-size="240" aria-pressed="true">240 px</button><button type="button" data-gif-size="480" aria-pressed="false">480 px</button></div></div>
+ <div class="ab-list">
+  <figure class="ab-reaction" id="gif-yes">
+    <button type="button" data-gif-preview="yes" aria-pressed="false" aria-label="Play Yes! GIF" data-title="Yes!" disabled><img src="assets/arcade-break/stills/01-yes.webp" width="240" height="240" loading="lazy" alt="Mecha Rex, a blue dinosaur in orange goggles, raises both fists and cheers above the word “YES!”"><span aria-hidden="true"></span></button>
+    <figcaption><b>Yes!</b><a href="assets/arcade-break/240/01-yes.gif" data-gif-save="yes" data-size="240" data-240="0.7" data-480="1.9" download aria-label="Save Yes! GIF, 240 pixels">Save GIF ↓ <small>0.7 MB</small></a></figcaption>
+  </figure>
+  <figure class="ab-reaction" id="gif-no-way">
+    <button type="button" data-gif-preview="no-way" aria-pressed="false" aria-label="Play No way! GIF" data-title="No way!" disabled><img src="assets/arcade-break/stills/02-no-way.webp" width="240" height="240" loading="lazy" alt="Mecha Rex grins, then opens his eyes and mouth wide in surprise. The caption reads “NO WAY!”"><span aria-hidden="true"></span></button>
+    <figcaption><b>No way!</b><a href="assets/arcade-break/240/02-no-way.gif" data-gif-save="no-way" data-size="240" data-240="0.8" data-480="2.2" download aria-label="Save No way! GIF, 240 pixels">Save GIF ↓ <small>0.8 MB</small></a></figcaption>
+  </figure>
+  <figure class="ab-reaction" id="gif-still-standing">
+    <button type="button" data-gif-preview="still-standing" aria-pressed="false" aria-label="Play Still standing! GIF" data-title="Still standing!" disabled><img src="assets/arcade-break/stills/03-still-standing.webp" width="240" height="240" loading="lazy" alt="A tall stack of tokens tips over, revealing a shorter stack still upright behind it. “STILL STANDING!”"><span aria-hidden="true"></span></button>
+    <figcaption><b>Still standing!</b><a href="assets/arcade-break/240/03-still-standing.gif" data-gif-save="still-standing" data-size="240" data-240="1.0" data-480="2.9" download aria-label="Save Still standing! GIF, 240 pixels">Save GIF ↓ <small>1.0 MB</small></a></figcaption>
+  </figure>
+  <figure class="ab-reaction" id="gif-almost-there">
+    <button type="button" data-gif-preview="almost-there" aria-pressed="false" aria-label="Play Almost there! GIF" data-title="Almost there!" disabled><img src="assets/arcade-break/stills/04-almost-there.webp" width="240" height="240" loading="lazy" alt="Gold-colored balls shift across arcade tokens. The front ball stays at the very edge. “ALMOST THERE!”"><span aria-hidden="true"></span></button>
+    <figcaption><b>Almost there!</b><a href="assets/arcade-break/240/04-almost-there.gif" data-gif-save="almost-there" data-size="240" data-240="0.9" data-480="2.4" download aria-label="Save Almost there! GIF, 240 pixels">Save GIF ↓ <small>0.9 MB</small></a></figcaption>
+  </figure>
+  <figure class="ab-reaction" id="gif-leveling-up">
+    <button type="button" data-gif-preview="leveling-up" aria-pressed="false" aria-label="Play Leveling up! GIF" data-title="Leveling up!" disabled><img src="assets/arcade-break/stills/05-leveling-up.webp" width="240" height="240" loading="lazy" alt="In a time-lapse, a stack of silver tokens grows taller between two guides. The caption reads “LEVELING UP!”"><span aria-hidden="true"></span></button>
+    <figcaption><b>Leveling up!</b><a href="assets/arcade-break/240/05-leveling-up.gif" data-gif-save="leveling-up" data-size="240" data-240="0.9" data-480="2.4" download aria-label="Save Leveling up! GIF, 240 pixels">Save GIF ↓ <small>0.9 MB</small></a></figcaption>
+  </figure>
+ </div>
+ <p class="ab-info" id="break-gif-status" role="status"></p>
+ <p class="ab-info">The two Mecha Rex reactions use AI-assisted animation. The other three use real arcade footage with playback speed adjusted.</p>
+ <a data-page href="/inside-the-arcade#replays" class="ab-more">See the real tower fall in slow motion →</a>
+</section>
+</main>
+<section id="download"><div class="wrap"><h2>Ready to push?</h2><p>Choose your store. Availability varies by region and device.</p><div class="badges" dir="ltr"><a href="https://apps.apple.com/us/app/clawchampion-coin-pusher/id6463124814" class="ios dl" data-store="apple" data-position="bottom" aria-label="ClawChampion · App Store" rel="noopener" target="_blank"><img src="assets/apple.svg" width="120" height="40" alt="App Store"></a>
+ <a href="https://play.google.com/store/apps/details?id=com.clawchampion.cc" class="google dl" data-store="google" data-position="bottom" aria-label="ClawChampion · Google Play" rel="noopener" target="_blank"><img src="assets/play.png" width="680" height="200" alt="Google Play"></a></div><div class="promise"><svg class="ic shield" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 3.8 5v6.1Q4 18 12 22q8-4 8.2-10.9V5Z"/><path d="m8 12 2.5 2.5L16 9"/></svg>Entertainment only. No real-money gambling. No cash or physical prizes. Optional in-app purchases.</div></div></section>
+ <footer id="support"><div class="wrap"><div class="footgrid"><div><a class="logo" data-page href="/" aria-label="ClawChampion" dir="ltr"><img src="assets/brand.webp" width="45" height="45" alt=""><span>Claw<b>Champion</b></span></a><p>We bring the sights, sounds and suspense of a real arcade to your phone.</p></div><div><h3>Support</h3><a href="mailto:customerservice@clawchampion.com">customerservice@clawchampion.com</a><a href="https://wa.me/8615140565877" target="_blank" rel="noopener">WhatsApp</a><button hidden id="chat">Chatbase</button></div>
+ <div><h3>Community</h3><a href="https://discord.gg/TbnewwnT8A" target="_blank" rel="noopener">Discord</a><a href="https://www.youtube.com/@ClawChampionOfficial" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/clawchampionapp/" target="_blank" rel="noopener">Instagram</a></div>
+ <div><h3>Privacy & terms</h3><a href="/privacy">Privacy policy · EN</a><a href="/terms">Terms of use · EN</a><a href="/app-privacy">App · Privacy policy</a><a href="/del">Delete account</a></div></div>
+ <div class="company" id="operator">
+ <h3><svg class="ic shield" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 3.8 5v6.1Q4 18 12 22q8-4 8.2-10.9V5Z"/><path d="m8 12 2.5 2.5L16 9"/></svg>ClawChampion · Hong Kong operator</h3>
+ <div dir="ltr" lang="en" class="org-text">
+ <strong>This website is operated by Hong Kong Catcher Technology Co., Limited</strong>
+ <div>Registered Entity: HONG KONG CATCHER TECHNOLOGY CO., LIMITED (Hong Kong BR No. 75425924) · UNIT 1002, 10/F., PERFECT COMMERCIAL BUILDING, 20 AUSTIN AVENUE, TSIM SHA TSUI, KOWLOON, HONG KONG</div>
+ <div>App Store seller: Hong Kong Catcher Technology Co., Limited</div>
+ <div>Customer service email: <a href="mailto:customerservice@clawchampion.com">customerservice@clawchampion.com</a></div>
+ <div class="copyright">© 2026 Hong Kong Catcher Technology Co., Limited. All rights reserved.</div>
+ </div></div></div></footer>
+ <dialog id="stores" aria-label="Download"><button class="close" aria-label="Close"><svg class="ic x" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button><img src="assets/brand.webp" alt="" width="74" height="74"><h2>ClawChampion</h2><p>Choose your store. Availability varies by region and device.</p><div class="badges" dir="ltr"><a href="https://apps.apple.com/us/app/clawchampion-coin-pusher/id6463124814" class="ios dl" data-store="apple" data-position="dialog" aria-label="ClawChampion · App Store" rel="noopener" target="_blank"><img src="assets/apple.svg" width="120" height="40" alt="App Store"></a>
+ <a href="https://play.google.com/store/apps/details?id=com.clawchampion.cc" class="google dl" data-store="google" data-position="dialog" aria-label="ClawChampion · Google Play" rel="noopener" target="_blank"><img src="assets/play.png" width="680" height="200" alt="Google Play"></a></div><small>Entertainment only. No real-money gambling. No cash or physical prizes. Optional in-app purchases.</small></dialog>
+ <div class="dock" hidden><div class="badges" dir="ltr"><a href="https://apps.apple.com/us/app/clawchampion-coin-pusher/id6463124814" class="ios dl" data-store="apple" data-position="sticky" aria-label="ClawChampion · App Store" rel="noopener" target="_blank"><img src="assets/apple.svg" width="120" height="40" alt="App Store"></a>
+ <a href="https://play.google.com/store/apps/details?id=com.clawchampion.cc" class="google dl" data-store="google" data-position="sticky" aria-label="ClawChampion · Google Play" rel="noopener" target="_blank"><img src="assets/play.png" width="680" height="200" alt="Google Play"></a></div></div>
+ <script src="organic-entry.js"></script>
+<script src="cc-choice.js?v=5253b55fcf6a"></script><script src="cc-metrics.js?v=dcf93da19bf5"></script><script src="cc-signals.js?v=2e63a5d094e0"></script>
+<script src="brand.js"></script>
+<script src="arcade-break.js?v=7826a3531435"></script>
+</body></html>

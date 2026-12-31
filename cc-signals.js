@@ -119,6 +119,7 @@
   track(document.querySelector('#rex-tower'),'replay');
   track(document.querySelector('.tl-lab video#film-rise'),'tower_rise');
   track(document.querySelector('.tl-lab video#film-fall'),'tower_fall');
+  track(document.querySelector('video#break-film'),'break_film');
   track(document.querySelector('#hf-viewer video, #tour-viewer video'),'guide');
   track(document.querySelector('video#film'),'arctic');
   window.ccSignals=Object.freeze({
