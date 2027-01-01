@@ -10,6 +10,8 @@
     cc26dec_yt_person_w1:       ['youtube',   'test',     'profile'],
     cc26dec_ig_person_w1:       ['instagram', 'test',     'profile'],
     cc26dec_ig_person_story_w1: ['instagram', 'test',     'story01'],
+    cc27jan_tower_a:            ['facebook',  'official', 'tower_a'],
+    cc27jan_tower_b:            ['facebook',  'official', 'tower_b'],
     cc26dec_fb_test_clip01:     ['facebook',  'test',     'clip01'],
     cc26dec_yt_test_guide01:    ['youtube',   'test',     'guide01']
   };
@@ -35,6 +37,14 @@
   tags.forEach((v,k) => play.searchParams.set(k,v));
   play.searchParams.set('referrer',tags.toString());
 
+  // Scripts execute in order: organic entry, choice, metrics. For the two tests,
+  // wait for the choice before forwarding static tags. Preserve all older links.
+  const pilot=campaign==='cc27jan_tower_a'||campaign==='cc27jan_tower_b';
+  const routes=[];
+  function route(a,raw,next) {
+    if (pilot) routes.push([a,raw,next]);
+    else a.href=next;
+  }
   // Leave the Apple destination untouched until a verified ASC campaign link is supplied.
   // Localized content and guide routes are statically authored.
   for (const a of document.querySelectorAll('a[data-page]')) {
@@ -43,13 +53,25 @@
     const dest=new URL(raw,here);
     if(dest.origin!==here.origin || dest.search)continue;
     dest.searchParams.set('cc_via',campaign);
-    a.href=dest.href;
+    route(a,raw,dest.href);
   }
   for (const a of document.querySelectorAll('a[data-store]')) {
     const raw=a.getAttribute('href');
     if (raw!==google && raw!==apple && raw!=='https://apps.apple.com/app/id6463124814') continue;
     Object.assign(a.dataset,{ccSource:platform,ccAccount:account,ccCampaign:campaign,
       ccEntry:entry,ccSlot:page+'_'+a.dataset.position,ccStore:raw===google?'google':'apple'});
-    if(raw===google)a.href=play.href;
+    if(raw===google)route(a,raw,play.href);
+  }
+  if (pilot) {
+    function sync() {
+      const allow=window.ccChoice==='yes'||window.ccChoice==='unset';
+      for (const [a,raw,next] of routes) {
+        const current=a.getAttribute('href');
+        if (current===raw||current===next) a.setAttribute('href',allow?next:raw);
+      }
+    }
+    window.addEventListener('cc-choice',sync);
+    if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',sync,{once:true});
+    else sync();
   }
 })();

@@ -15,7 +15,7 @@
   const paths=new Map();
   for (const l of locales) {
     paths.set(l==='en'?'index':l,'home');
-    for (const [name,key] of Object.entries({'how-it-works':'how','inside-the-arcade':'inside','coin-tower-guide':'tower',
+    for (const [name,key] of Object.entries({'arcade-passport':'passport','how-it-works':'how','inside-the-arcade':'inside','coin-tower-guide':'tower',
       'real-vs-virtual':'real','rex-challenge':'rex','arctic-kingdom':'arctic','coin-pusher-library':'guidehub','coin-pusher-mechanics':'mechanics','coin-pusher-tips':'aiming','coin-pushers-around-the-world':'worldterms','arcade-tokens-and-tickets':'venues','coin-pusher-history':'history','coin-pusher-machines':'models','coin-pusher-replays':'replays','online-coin-pusher-help':'online'}))
       paths.set(name+(l==='en'?'':'-'+l),key);
   }
@@ -23,7 +23,7 @@
   const page=lang==='en' && /^\/arcade-break(?:\.html|\/)?$/.test(location.pathname)
     ? 'break' : keyFor(location.pathname);
   if (!page || !locales.has(lang)) return;
-  const campaigns=list('cc26dec_fb_page_w1 cc26dec_yt_profile_w1 cc26dec_ig_bio_w1 cc26dec_fb_person_w1 cc26dec_yt_person_w1 cc26dec_ig_person_w1 cc26dec_ig_person_story_w1 cc26dec_fb_test_clip01 cc26dec_yt_test_guide01');
+  const campaigns=list('cc26dec_fb_page_w1 cc26dec_yt_profile_w1 cc26dec_ig_bio_w1 cc26dec_fb_person_w1 cc26dec_yt_person_w1 cc26dec_ig_person_w1 cc26dec_ig_person_story_w1 cc26dec_fb_test_clip01 cc26dec_yt_test_guide01 cc27jan_tower_a cc27jan_tower_b');
   // Only use campaign codes already validated by organic-entry.js.
   const campaign=document.querySelector('a[data-store][data-cc-campaign]')?.dataset.ccCampaign;
   let ref='';
@@ -42,7 +42,7 @@
   }
   const source=channel();
   const names=list('page_view engaged scroll_depth section_view club_select language internal_link external_link faq_open store_prompt store_click store_first store_after machine_open video_play video_3s video_half video_90 video_error audio_select pet_select quiz_start quiz_answer quiz_finish quiz_replay badge_download share map_open rex_start rex_answer rex_finish arctic_mode load_time');
-  const items=list('- home how real inside tower rex arctic guidehub mechanics aiming worldterms venues history models replays online mobile desktop tablet 10s 30s 60s 50 90 features arcade pets guides faq download support machines quiz nearby board replay clue tips discord youtube instagram facebook whatsapp mail chat apple google trailer guide zh kong cat png svg pusher full freeze slow fast medium slowest video machine pet map');
+  const items=list('- passport home how real inside tower rex arctic guidehub mechanics aiming worldterms venues history models replays online mobile desktop tablet 10s 30s 60s 50 90 features arcade pets guides faq download support machines quiz nearby board replay clue tips discord youtube instagram facebook whatsapp mail chat apple google trailer guide zh kong cat png svg pusher full freeze slow fast medium slowest video machine pet map');
   const slots=list('- hero bottom sticky dialog header inline machine open switch auto manual right wrong native copy cancel fallback apple google');
   const permitted=()=>['yes','unset'].includes(window.ccChoice);
   // One last-hop bucket for website referrals without a campaign. Keep all
