@@ -4280,7 +4280,7 @@ function drawMedal(canvas, en, ms) {
   }
 }
 
-const titles=()=>L(['一枚旧便士','跨越大西洋的样机','玻璃穹顶下的过山车','三款机台的主题线索','螺旋币塔','分流导板','四组推板','环形叠塔托盘','横移供币斗','铰链与测力计','从指令到推盘','同一份余额','三位战宠','一席四塔','','','','日本 · 列车与 IC 卡','美国 · 集卡推币机','英国 · 海滨游艺厅'],['A pre-decimal penny','Across the Atlantic','Coaster under glass','Three cabinet themes','Tower challenge','Deflector & hopper','Four pusher drives','Stacking platform','Travelling hopper','Hinge & gauge','Signal to playfield','One balance','Three companions','Four towers, one station','','','','Japan · Rails & IC cards','USA · Card pusher','UK · Seaside arcade']);
+const titles=()=>L(['海滨机厅的老招牌','跨越大西洋的样机','玻璃穹顶下的过山车','三款机台的主题线索','螺旋币塔','分流导板','四组推板','环形叠塔托盘','横移供币斗','铰链与测力计','从指令到推盘','同一份余额','三位战宠','一席四塔','','','','日本 · 列车与 IC 卡','美国 · 集卡推币机','英国 · 海滨游艺厅'],['A seaside arcade sign','Across the Atlantic','Coaster under glass','Three cabinet themes','Tower challenge','Deflector & hopper','Four pusher drives','Stacking platform','Travelling hopper','Hinge & gauge','Signal to playfield','One balance','Three companions','Four towers, one station','','','','Japan · Rails & IC cards','USA · Card pusher','UK · Seaside arcade']);
 function archive(){
  const penny=at===0;
  const url=penny?'British_pre-decimal_penny_1967_reverse.png':'2p_coins_on_pusher_at_Butlins,_Minehead_2009.jpg';
@@ -4303,7 +4303,7 @@ function visual(){
   face='<div class="paired pets">'+['Mecha Rex','Volt Kong','Volt Cat'].map((n,i)=>col('pet'+i,n,true)).join('')+'</div>';note=L('ClawChampion · 冠军战宠图鉴','ClawChampion · Champion Pets');
  }else{
   face=pic(at,name);
-  note=at===13?L('塔塔岛 · 机型封面，证据请看题设','Tata Island · Cover art, not gameplay footage'):group(at)===0?L('据史料创作的主题插画 · 复盘可查原文','Historical illustration · Sources in review'):L('主题插画 · 复盘可查看场馆或厂商资料','Illustration · Venue or maker sources in review')
+  note=at===13?L('塔塔岛 · 机型封面，证据请看题设','Tata Island · Cover art, not gameplay footage'):group(at)===0?L('据史料创作的主题插画 · 复盘可查原文','Historical illustration · Sources after submission'):L('主题插画 · 复盘可查看场馆或厂商资料','Illustration · Sources after submission')
  }
  return '<figure class="exhibit '+(model?'model':'')+'">'+face+'<figcaption><strong>'+name+'</strong><span>'+note+'</span></figcaption></figure>'
 }
