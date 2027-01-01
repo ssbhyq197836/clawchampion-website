@@ -222,3 +222,14 @@ a.lib-link{display:inline-flex;gap:8px;max-width:100%;font-size:16px}
  .lib-topic h1:lang(de),.lib-topic h1:lang(fr){font-size:clamp(30px,8.8vw,39px);line-height:1.1}
  .field-story .field-steps a{font-size:14px}
 }
+
+.lib-study{display:grid;grid-template-columns:minmax(128px,176px) minmax(0,1fr);align-items:center;gap:20px;margin:18px 0;padding:16px;background:#1d1538;border:1px solid #ae9be459;border-radius:18px}
+.lib-study video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:12px;background:#080719}
+.lib-study figcaption{all:unset;display:block;min-width:0;overflow-wrap:anywhere;padding:0;text-align:start;color:#fff;line-height:1.55}
+.lib-study strong,.lib-answer .lib-extra strong{color:var(--gold);display:block;margin:0 0 5px}
+.lib-answer .lib-extra{margin-top:16px}
+.lib-stops{display:flex;gap:8px;flex-wrap:wrap}
+.lib-stops button{font:inherit;font-size:14px;font-weight:700;background:#342752;color:#fff;border-radius:16px;border:1px solid #a293d8;padding:8px 12px;cursor:pointer;min-height:44px}
+.lib-stops button[aria-pressed=true],.lib-stops button:hover{background:#ffe184;color:#171328}
+.lib-stops button:focus-visible{outline:3px solid #ffcf44;outline-offset:3px}
+@media(max-width:580px){.lib-study{grid-template-columns:minmax(0,1fr);gap:14px;padding:14px}.lib-study video{max-width:205px;justify-self:center}}
